@@ -1,5 +1,5 @@
 // Единый источник данных о проектах: библиотека рисуется отсюда, счётчики на главной считаются отсюда.
-// Поля: id, title, cat, year (число или null), status ('done' | 'live' | 'wip'), blurb,
+// Поля: id, title, cat (строка или массив категорий), year (число или null), status ('done' | 'live' | 'wip'), blurb,
 // и ровно одно из: page (страница кейса), url (внешняя ссылка) — или ничего (строка «скоро»).
 window.PROJECTS = [
   { id:'mindstack', title:'Mind Stack', cat:'Брендинг', year:2026, status:'done',
@@ -15,9 +15,36 @@ window.PROJECTS = [
   { id:'blaze', title:'blaze', cat:'Брендинг', year:2026, status:'done',
     page:'blaze.html', blurb:'Бренд одежды и снаряжения для туризма' },
   { id:'neondarkfantasy', title:'Neon Dark Fantasy', cat:'Моддинг', year:2026, status:'wip',
-    page:'neondarkfantasy.html', blurb:'Визуальный мод для Ale & Tale Tavern в стиле Dark Fantasy' }
+    page:'neondarkfantasy.html', blurb:'Визуальный мод для Ale & Tale Tavern в стиле Dark Fantasy' },
+  { id:'bnd', title:'B&D знакомства', cat:['Продукт', 'Веб-сервис'], year:2026, status:'live',
+    page:'bnd.html', site:'https://bnd-znakomstva.ru/', blurb:'Сайт знакомств для студентов колледжа: от идеи до живого сервиса' }
   // Новые записи дописывай сюда — плитка в библиотеке появится автоматически.
 ];
+
+// акцентный цвет каждого проекта — из него собирается шторка перехода «главная → библиотека»
+window.PROJECT_COLORS = {
+  mindstack: '#F2F2F2', marathon: '#FF6B00', paulrand: '#E8321A', museum: '#C9A84C',
+  trifonai: '#39FF14', blaze: '#D8452B', neondarkfantasy: '#E0A35A', bnd: '#F9D3DF'
+};
+
+// шторка: одна колонка = один проект библиотеки, подпись снизу вверх
+window.buildCurtain = function (box) {
+  window.PROJECTS.forEach(function (p, i) {
+    var col = document.createElement('i');
+    col.style.background = window.PROJECT_COLORS[p.id] || '#2ec796';
+    col.style.setProperty('--i', i);
+    var t = document.createElement('span');
+    t.textContent = String(i + 1).padStart(2, '0') + ' · ' + p.title;
+    col.appendChild(t);
+    box.appendChild(col);
+  });
+  return box;
+};
+
+// категории записи всегда массивом: cat может быть строкой или списком
+window.projectCats = function (p) {
+  return Array.isArray(p.cat) ? p.cat : [p.cat];
+};
 
 // «проектов» = всё, что не в работе
 window.projectsDoneCount = function () {

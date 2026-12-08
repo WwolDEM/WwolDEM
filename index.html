@@ -29,6 +29,10 @@
   <link rel="preconnect" href="https://fonts.bunny.net" />  <link href="https://fonts.bunny.net/css2?family=Unbounded:wght@400;700;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet" />
 
   <style>
+    /* готическая латиница для карточки Neon Dark Fantasy — тот же шрифт, что в кейсе */
+    @font-face { font-family: 'NDF Fraktur'; font-display: swap;
+      src: url(https://fonts.bunny.net/unifrakturmaguntia/files/unifrakturmaguntia-latin-400-normal.woff2) format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F; }
     /* ============================================================
        DESIGN TOKENS
        ============================================================ */
@@ -721,6 +725,78 @@
     .card__preview--ndf .card__fig { color: rgba(243,233,214,0.4); }
     .card__preview--ndf .card__idx { color: rgba(243,233,214,0.14); }
     .card__badge { position: absolute; top: 12px; left: 12px; z-index: 3; font-family: var(--font-ui); font-size: 9px; letter-spacing: 0.08em; padding: 3px 8px; color: #FFB35C; border: 1px solid rgba(255,179,92,0.5); background: rgba(11,7,20,0.7); }
+    /* превью B&D знакомства — банан → розовый, чёрный знак, экраны сервиса справа */
+    .works__grid > .card--full { grid-column: 1 / -1; }
+    .card__preview--bnd { background: linear-gradient(135deg, #FFF4CC, #F9D3DF); display: flex; align-items: center; justify-content: space-between; gap: 32px; padding: 0 48px; }
+    .card__preview--bnd .bnd-left { position: relative; z-index: 2; color: #111111; }
+    .card__preview--bnd .bnd-mark { width: 64px; height: 64px; display: block; fill: #111111; transition: transform 0.4s ease; }
+    .card:hover .card__preview--bnd .bnd-mark { transform: scale(1.08); }
+    .card__preview--bnd .bnd-title { font-family: var(--font-display); font-weight: 700; font-size: 26px; line-height: 1.05; margin-top: 18px; }
+    .card__preview--bnd .bnd-sub { font-family: var(--font-ui); font-size: 9px; letter-spacing: 0.1em; margin-top: 12px; color: rgba(17,17,17,0.6); }
+    .card__preview--bnd .bnd-phones { position: relative; z-index: 2; display: flex; gap: 16px; align-self: flex-start; margin-top: 36px; margin-right: 56px; }
+    .card__preview--bnd .bnd-phones img { width: 150px; height: auto; border: 2px solid #111111; display: block; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+    .card:hover .card__preview--bnd .bnd-phones img { transform: translateY(-12px); }
+    .card:hover .card__preview--bnd .bnd-phones img:nth-child(2) { transition-delay: 0.05s; }
+    .card:hover .card__preview--bnd .bnd-phones img:nth-child(3) { transition-delay: 0.1s; }
+    .card:hover .card__preview--bnd { border-color: #111111; }
+    .card__preview--bnd .card__fig { color: rgba(17,17,17,0.5); }
+    .card__preview--bnd .card__idx { color: rgba(17,17,17,0.14); }
+    .card:hover .card__preview--bnd .card__idx { color: rgba(17,17,17,0.6); }
+    @media (max-width: 1100px) { .card__preview--bnd .bnd-phones img:nth-child(3) { display: none; } }
+    @media (max-width: 700px) {
+      .card__preview--bnd { padding: 0 24px; }
+      .card__preview--bnd .bnd-phones { display: none; }
+      .card__preview--bnd .bnd-title { font-size: 22px; }
+      .card__preview--bnd .bnd-sub { display: none; }
+    }
+    /* шторка перехода «главная → библиотека»: колонки цветов проектов */
+    .curtain { position: fixed; inset: 0; z-index: 100000; display: flex; pointer-events: none; }
+    .curtain i { flex: 1 1 0; min-width: 0; position: relative; display: block; box-shadow: inset -1px 0 0 rgba(10,10,10,0.35); }
+    .curtain span { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%) rotate(180deg); writing-mode: vertical-rl;
+      font-family: var(--font-ui); font-weight: 700; font-size: clamp(11px, 1vw, 14px); letter-spacing: 0.14em; text-transform: uppercase; color: #0a0a0a; white-space: nowrap; }
+
+    /* превью Neon Dark Fantasy на две колонки: обложка мода, готика, текстуры «было → стало», искры */
+    .card__preview--ndfw { background: #0B0714; }
+    .card__preview--ndfw .ndfw-art { position: absolute; inset: 0; background: url(assets/neondarkfantasy/bake_cover.webp) 88% 50% / cover no-repeat; transform-origin: 78% 50%; transition: transform 1.4s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease; filter: saturate(0.9); }
+    .card:hover .card__preview--ndfw .ndfw-art { transform: scale(1.1) rotate(-1.5deg); filter: saturate(1.15); }
+    .card__preview--ndfw::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+      background: linear-gradient(90deg, rgba(11,7,20,0.97) 0%, rgba(11,7,20,0.85) 36%, rgba(11,7,20,0.15) 72%, rgba(11,7,20,0) 100%); }
+    .card__preview--ndfw .ndfw-embers { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+    .card__preview--ndfw .ndfw-embers img { position: absolute; bottom: -24px; left: var(--x); width: var(--s); height: auto; opacity: 0; mix-blend-mode: screen; animation: ndfw-rise var(--t) linear var(--d) infinite; }
+    .card:hover .card__preview--ndfw .ndfw-embers img { animation-duration: calc(var(--t) * 0.55); }
+    .card__preview--ndfw .ndfw-left { position: absolute; z-index: 3; left: 28px; top: 50%; transform: translateY(-50%); max-width: 62%; }
+    .card__preview--ndfw .ndfw-title { font-family: 'NDF Fraktur', serif; font-size: 44px; line-height: 0.95; color: #F3E9D6; transition: color 0.4s ease, text-shadow 0.4s ease; }
+    .card:hover .card__preview--ndfw .ndfw-title { color: #E0A35A; text-shadow: 0 0 22px rgba(224,163,90,0.35); }
+    .card__preview--ndfw .ndfw-div { display: block; width: 190px; height: auto; margin: 10px 0 8px -8px; opacity: 0.85; }
+    .card__preview--ndfw .ndfw-sub { font-family: var(--font-ui); font-size: 9px; letter-spacing: 0.1em; color: #E0A35A; }
+    .card__preview--ndfw .ndfw-tex { display: flex; align-items: center; gap: 8px; margin-top: 16px; }
+    .card__preview--ndfw .ndfw-tex span { position: relative; width: 40px; height: 40px; border: 1px solid rgba(224,163,90,0.45); overflow: hidden; flex: none; }
+    .card__preview--ndfw .ndfw-tex img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .card__preview--ndfw .ndfw-tex img + img { animation: ndfw-swap 5s ease-in-out infinite; }
+    .card__preview--ndfw .ndfw-tex span:nth-child(2) img + img { animation-delay: 0.35s; }
+    .card__preview--ndfw .ndfw-tex span:nth-child(3) img + img { animation-delay: 0.7s; }
+    .card__preview--ndfw .ndfw-tex small { font-family: var(--font-ui); font-size: 9px; letter-spacing: 0.08em; color: rgba(243,233,214,0.5); margin-left: 4px; white-space: nowrap; }
+    .card__preview--ndfw .card__fig { color: rgba(243,233,214,0.4); z-index: 4; }
+    .card__preview--ndfw .card__idx { color: rgba(243,233,214,0.14); z-index: 4; }
+    .card:hover .card__preview--ndfw .card__idx { color: rgba(224,163,90,0.7); }
+    .card:hover .card__preview--ndfw { border-color: #E0A35A; }
+    @keyframes ndfw-rise { 0% { transform: translate(0, 0); opacity: 0; } 12% { opacity: 0.95; } 100% { transform: translate(var(--dx), -330px); opacity: 0; } }
+    @keyframes ndfw-swap { 0%, 30% { opacity: 0; } 45%, 85% { opacity: 1; } 100% { opacity: 0; } }
+    @media (max-width: 700px) {
+      .card__preview--ndfw .ndfw-left { left: 20px; max-width: 82%; }
+      .card__preview--ndfw .ndfw-title { font-size: 30px; }
+      .card__preview--ndfw .ndfw-div { display: none; }
+      .card__preview--ndfw .ndfw-sub { margin-top: 10px; }
+      .card__preview--ndfw .ndfw-tex { margin-top: 12px; }
+      .card__preview--ndfw .ndfw-tex span { width: 32px; height: 32px; }
+      .card__preview--ndfw .card__fig { display: none; }
+      .card__preview--ndfw .ndfw-art { background-position: 80% 50%; }
+      .card__preview--ndfw::before { background: linear-gradient(90deg, rgba(11,7,20,0.95) 0%, rgba(11,7,20,0.8) 55%, rgba(11,7,20,0.25) 100%); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .card__preview--ndfw .ndfw-embers { display: none; }
+      .card__preview--ndfw .ndfw-tex img + img { animation: none; }
+    }
     /* седьмая карточка занимает две колонки: при 4 колонках ряд 5-6-7 заполнен, при 2 — она на всю ширину */
     .works__grid > .card--wide { grid-column: span 2; }
 
@@ -1517,10 +1593,34 @@
           <span class="label" style="margin-top:24px;">[ работы ]</span>
           <h2 class="works__title">Основные проекты</h2>
         </div>
-        <div class="works__count">[ 07 / отобрано ]</div>
+        <div class="works__count">[ 08 / отобрано ]</div>
       </div>
 
       <div class="works__grid">
+        <!-- Главный кейс — B&D знакомства, на всю ширину сетки -->
+        <a href="bnd.html" class="card card--full reveal">
+          <div class="card__preview card__preview--bnd">
+            <div class="bnd-left">
+              <svg class="bnd-mark" viewBox="16 -4 128 128" aria-hidden="true"><path d="M20 120 L20 40 A40 40 0 0 1 100 40 A40 40 0 0 1 100 120 Z"/></svg>
+              <div class="bnd-title">ЗНАКОМСТВА<br>ДЛЯ СВОИХ</div>
+              <div class="bnd-sub">104 ВОШЛИ · 66 МЭТЧЕЙ · ЖИВОЙ САЙТ</div>
+            </div>
+            <div class="bnd-phones" aria-hidden="true">
+              <img src="assets/bnd/01-landing.webp" alt="" loading="lazy" />
+              <img src="assets/bnd/02-feed.webp" alt="" loading="lazy" />
+              <img src="assets/bnd/06-match.webp" alt="" loading="lazy" />
+            </div>
+            <div class="card__idx">08</div>
+            <div class="card__fig">fig.08 — product · web service</div>
+          </div>
+          <div class="card__row">
+            <span class="card__category">продукт · веб-сервис</span>
+            <span class="card__link">смотреть кейс <span class="arr">→</span></span>
+          </div>
+          <h3 class="card__name">B&amp;D знакомства</h3>
+          <p class="card__desc">Сайт знакомств для студентов колледжа: продукт, айдентика, интерфейс, разработка и запуск — от идеи до живого сервиса</p>
+        </a>
+
         <!-- Карточка 1 -->
         <a href="mindstack.html" class="card reveal">
           <div class="card__preview card__preview--ms">
@@ -1626,12 +1726,21 @@
           <p class="card__desc">Бренд одежды и снаряжения для туризма</p>
         </a>
 
-        <!-- Карточка 7 — в работе -->
+        <!-- Карточка 7 — Neon Dark Fantasy, на две колонки -->
         <a href="neondarkfantasy.html" class="card card--wide reveal">
-          <div class="card__preview card__preview--ndf">
-            <div class="ndf-center">
-              <img class="ndf-moon" src="assets/neondarkfantasy/moon.webp" alt="Луна мода Neon Dark Fantasy" loading="lazy" />
-              <div class="ndf-sub">ВИЗУАЛЬНЫЙ МОД · ALE &amp; TALE TAVERN</div>
+          <div class="card__preview card__preview--ndfw">
+            <div class="ndfw-art" aria-hidden="true"></div>
+            <div class="ndfw-embers" aria-hidden="true"><img src="assets/neondarkfantasy/ember.webp" alt="" style="--x:38%;--s:18px;--t:7.0s;--d:-1.0s;--dx:-30px" /><img src="assets/neondarkfantasy/ember.webp" alt="" style="--x:52%;--s:12px;--t:8.5s;--d:-4.2s;--dx:24px" /><img src="assets/neondarkfantasy/ember.webp" alt="" style="--x:61%;--s:22px;--t:6.4s;--d:-2.6s;--dx:-18px" /><img src="assets/neondarkfantasy/ember.webp" alt="" style="--x:70%;--s:10px;--t:9.2s;--d:-6.0s;--dx:30px" /><img src="assets/neondarkfantasy/ember.webp" alt="" style="--x:80%;--s:16px;--t:7.6s;--d:-3.4s;--dx:-26px" /><img src="assets/neondarkfantasy/ember.webp" alt="" style="--x:88%;--s:12px;--t:8.0s;--d:-5.1s;--dx:14px" /><img src="assets/neondarkfantasy/ember.webp" alt="" style="--x:46%;--s:8px;--t:9.8s;--d:-7.3s;--dx:20px" /></div>
+            <div class="ndfw-left">
+              <div class="ndfw-title">Neon<br>Dark Fantasy</div>
+              <img class="ndfw-div" src="assets/neondarkfantasy/orn-divider.webp" alt="" loading="lazy" />
+              <div class="ndfw-sub">ВИЗУАЛЬНЫЙ МОД · ALE &amp; TALE TAVERN</div>
+              <div class="ndfw-tex" aria-label="Текстуры игры до и после мода">
+                <span><img src="assets/neondarkfantasy/orig_Planks.webp" alt="" loading="lazy" /><img src="assets/neondarkfantasy/mod_Planks.webp" alt="" loading="lazy" /></span>
+                <span><img src="assets/neondarkfantasy/orig_Stonewall.webp" alt="" loading="lazy" /><img src="assets/neondarkfantasy/mod_Stonewall.webp" alt="" loading="lazy" /></span>
+                <span><img src="assets/neondarkfantasy/orig_Bark.webp" alt="" loading="lazy" /><img src="assets/neondarkfantasy/mod_Bark.webp" alt="" loading="lazy" /></span>
+                <small>БЫЛО → СТАЛО</small>
+              </div>
             </div>
             <div class="card__idx">07</div>
             <div class="card__fig">fig.07 — game mod</div>
@@ -2228,10 +2337,97 @@
       window.addEventListener('load', jump, { once: true });
     })();
 
+    // === ПЕРЕХОД В БИБЛИОТЕКУ ===
+    // колонки цветов всех проектов падают сверху, библиотека открывается из-под них (флаг lib-handoff)
+    (function () {
+      var link = document.querySelector('a.library-link');
+      if (!link || !window.buildCurtain || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate) return;
+      var busy = false;
+      link.addEventListener('click', function (e) {
+        if (busy || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        e.stopPropagation(); // общий переход страниц здесь не нужен
+        busy = true;
+        var c = document.createElement('div');
+        c.className = 'curtain';
+        c.setAttribute('aria-hidden', 'true');
+        window.buildCurtain(c);
+        document.body.appendChild(c);
+        var cols = c.children, n = cols.length;
+        Array.prototype.forEach.call(cols, function (col, i) {
+          col.animate([{ transform: 'translateY(-100%)' }, { transform: 'none' }],
+            { duration: 560, delay: i * 45, easing: 'cubic-bezier(.7, 0, .2, 1)', fill: 'both' });
+          col.firstChild.animate([
+            { opacity: 0, transform: 'translateX(-50%) translateY(28px) rotate(180deg)' },
+            { opacity: 1, transform: 'translateX(-50%) rotate(180deg)' }
+          ], { duration: 380, delay: i * 45 + 300, easing: 'cubic-bezier(.2, .8, .2, 1)', fill: 'both' });
+        });
+        try { sessionStorage.setItem('lib-handoff', '1'); } catch (_) {}
+        setTimeout(function () { window.location.href = 'library.html'; }, (n - 1) * 45 + 560 + 260);
+        window.addEventListener('pageshow', function (ev) {
+          if (!ev.persisted) return;
+          c.remove(); busy = false;
+        }, { once: true });
+      });
+    })();
+
+    // === ПЕРЕХОД В КЕЙС B&D ===
+    // превью карточки разворачивается на весь экран, знак летит в центр —
+    // кейс подхватывает его с того же места в своём вступлении (флаг bnd-handoff)
+    (function () {
+      var card = document.querySelector('.works__grid a.card[href="bnd.html"]');
+      if (!card || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate) return;
+      var busy = false;
+      card.addEventListener('click', function (e) {
+        if (busy || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        e.stopPropagation(); // общий переход страниц здесь не нужен
+        busy = true;
+        var prev = card.querySelector('.card__preview--bnd');
+        var mark = card.querySelector('.bnd-mark');
+        var W = document.documentElement.clientWidth, H = document.documentElement.clientHeight;
+        var r = prev.getBoundingClientRect(), m = mark.getBoundingClientRect();
+        var X = W / 2 - 80, Y = H / 2 - 140; // там же стоит сердце во вступлении кейса
+        var ease = 'cubic-bezier(.7, 0, .2, 1)';
+
+        var layer = document.createElement('div');
+        layer.style.cssText = 'position:fixed;inset:0;z-index:100000;background:linear-gradient(135deg,#FFF4CC,#F9D3DF)';
+        var ns = 'http://www.w3.org/2000/svg';
+        var svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('viewBox', '16 -4 128 128');
+        svg.style.cssText = 'position:fixed;z-index:100001;width:160px;height:160px;left:' + X + 'px;top:' + Y + 'px;transform-origin:0 0;fill:#111111;overflow:visible;pointer-events:none';
+        var path = document.createElementNS(ns, 'path');
+        path.setAttribute('d', 'M20 120 L20 40 A40 40 0 0 1 100 40 A40 40 0 0 1 100 120 Z');
+        svg.appendChild(path);
+        document.body.appendChild(layer);
+        document.body.appendChild(svg);
+        mark.style.visibility = 'hidden';
+
+        layer.animate([
+          { clipPath: 'inset(' + r.top + 'px ' + (W - r.right) + 'px ' + (H - r.bottom) + 'px ' + r.left + 'px round 10px)' },
+          { clipPath: 'inset(0px 0px 0px 0px round 0px)' }
+        ], { duration: 700, easing: ease, fill: 'both' });
+        svg.animate([
+          { transform: 'translate(' + (m.left - X) + 'px,' + (m.top - Y) + 'px) scale(' + (m.width / 160) + ')' },
+          { transform: 'translate(' + (m.left - X) / 2 + 'px,' + ((m.top - Y) / 2 - 40) + 'px) scale(' + (0.5 + m.width / 320) + ') rotate(-6deg)', offset: 0.55 },
+          { transform: 'none' }
+        ], { duration: 700, easing: ease, fill: 'both' });
+
+        try { sessionStorage.setItem('bnd-handoff', '1'); } catch (_) {}
+        setTimeout(function () { window.location.href = 'bnd.html'; }, 740);
+
+        // вернулись кнопкой «назад» из кэша — убрать слой
+        window.addEventListener('pageshow', function (ev) {
+          if (!ev.persisted) return;
+          layer.remove(); svg.remove(); mark.style.visibility = ''; busy = false;
+        }, { once: true });
+      });
+    })();
+
     // === PAGE TRANSITIONS ===
     (function () {
-      var PAGE_COLORS = { 'index.html': '#0a0a0a', 'mindstack.html': '#0A0A0A', 'marathon.html': '#0A0A0A', 'paulrand.html': '#ffffff', 'museum.html': '#1B2A4A', 'trifonai.html': '#0a0c0a', 'blaze.html': '#2B2B2B', 'library.html': '#0a0a0a' , 'neondarkfantasy.html': '#0B0714'};
-      var PAGE_ACCENT = { 'index.html': '#2ec796', 'mindstack.html': '#ffffff', 'marathon.html': '#FF6B00', 'paulrand.html': '#E8321A', 'museum.html': '#C9A84C', 'trifonai.html': '#39ff14', 'blaze.html': '#D8452B', 'library.html': '#2ec796' , 'neondarkfantasy.html': '#E0A35A'};
+      var PAGE_COLORS = { 'index.html': '#0a0a0a', 'mindstack.html': '#0A0A0A', 'marathon.html': '#0A0A0A', 'paulrand.html': '#ffffff', 'museum.html': '#1B2A4A', 'trifonai.html': '#0a0c0a', 'blaze.html': '#2B2B2B', 'library.html': '#0a0a0a' , 'neondarkfantasy.html': '#0B0714', 'bnd.html': '#F3F3F3'};
+      var PAGE_ACCENT = { 'index.html': '#2ec796', 'mindstack.html': '#ffffff', 'marathon.html': '#FF6B00', 'paulrand.html': '#E8321A', 'museum.html': '#C9A84C', 'trifonai.html': '#39ff14', 'blaze.html': '#D8452B', 'library.html': '#2ec796' , 'neondarkfantasy.html': '#E0A35A', 'bnd.html': '#111111'};
       var overlay = document.createElement('div');
       overlay.className = 'transition-overlay';
       overlay.style.background = '#0a0a0a';
@@ -2358,6 +2554,7 @@
           printLine('плакатами и вебом. WwolDEM — один из моих псевдонимов.');
         },
         projects: function () {
+          printLine('08. B&D знакомства — сайт знакомств для студентов, живой сервис');
           printLine('01. Mind Stack   — брендинг AI-ассистента');
           printLine('02. Marathon     — плакаты по игре');
           printLine('03. Пол Рэнд     — исследование графдизайна');
@@ -2443,9 +2640,9 @@
           casesCounted: new Set(),
           triggered100: false
         },
-        /* максимум на главной — 51% (10+10+10+2×7+4+3);
-           остальные 49% дают 7 кейсов, каждый нужно пролистать до конца (+7) */
-        points: { scrollHalf: 10, scrollFull: 10, aboutSection: 10, perCardHover: 2, mouseExplore: 4, timeSpent: 3, perCaseVisit: 7 },
+        /* максимум на главной — 52% (10+10+10+2×8+3+3);
+           остальные 48% дают 8 кейсов, каждый нужно пролистать до конца (+6) */
+        points: { scrollHalf: 10, scrollFull: 10, aboutSection: 10, perCardHover: 2, mouseExplore: 3, timeSpent: 3, perCaseVisit: 6 },
 
         init: function () {
           this.loadState();
