@@ -2376,17 +2376,23 @@
           prev.style.visibility = 'hidden';
           hidden.push(prev);
           // слетаются в колоду
+          var tilt = 'perspective(900px) rotate(' + s.r + 'deg) rotateY(0deg)';
           wrap.animate([
-            { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', transform: 'rotate(0deg)' },
-            { left: s.left + 'px', top: s.top + 'px', width: s.w + 'px', height: s.h + 'px', transform: 'rotate(' + s.r + 'deg)' }
+            { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', transform: 'perspective(900px) rotate(0deg) rotateY(0deg)' },
+            { left: s.left + 'px', top: s.top + 'px', width: s.w + 'px', height: s.h + 'px', transform: tilt }
           ], { duration: 650, delay: i * 45, easing: ease, fill: 'both' });
           // веер: колода раскрывается и собирается обратно
           var spread = i - (n - 1) / 2;
           wrap.animate([
-            { transform: 'rotate(' + s.r + 'deg)' },
-            { transform: 'translateX(' + (spread * 20) + 'px) rotate(' + (spread * 7) + 'deg)', offset: 0.5 },
-            { transform: 'rotate(' + s.r + 'deg)' }
+            { transform: tilt },
+            { transform: 'perspective(900px) translateX(' + (spread * 20) + 'px) rotate(' + (spread * 7) + 'deg) rotateY(0deg)', offset: 0.5 },
+            { transform: tilt }
           ], { duration: 560, delay: 1000, easing: 'cubic-bezier(.45, 0, .2, 1)' });
+          // переворот на ребро: в этот момент открывается библиотека и докручивает карты уже своей стороной
+          wrap.animate([
+            { transform: tilt },
+            { transform: 'perspective(900px) rotate(' + s.r + 'deg) rotateY(90deg)' }
+          ], { duration: 260, delay: 1580, easing: 'cubic-bezier(.55, 0, 1, .45)', fill: 'forwards' });
         });
 
         var lab = document.createElement('div');
@@ -2398,7 +2404,7 @@
           { duration: 400, delay: 500, easing: 'ease', fill: 'both' });
 
         try { sessionStorage.setItem('lib-handoff', JSON.stringify(ids)); } catch (_) {}
-        setTimeout(function () { window.location.href = 'library.html'; }, 1620);
+        setTimeout(function () { window.location.href = 'library.html'; }, 1850);
 
         // вернулись кнопкой «назад» из кэша — всё убрать
         window.addEventListener('pageshow', function (ev) {

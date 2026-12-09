@@ -873,7 +873,12 @@
         var w = D.card(li.querySelector('.card__preview'), 100001 + lis.length - k);
         w.style.left = s.left + 'px'; w.style.top = s.top + 'px';
         w.style.width = s.w + 'px'; w.style.height = s.h + 'px';
-        w.style.transform = 'rotate(' + s.r + 'deg)';
+        w.style.transform = 'perspective(900px) rotate(' + s.r + 'deg) rotateY(0deg)';
+        // доворот с ребра: на главной колода ушла в ребро, здесь выходит уже лицом из библиотеки
+        w.animate([
+          { transform: 'perspective(900px) rotate(' + s.r + 'deg) rotateY(-90deg)' },
+          { transform: 'perspective(900px) rotate(' + s.r + 'deg) rotateY(0deg)' }
+        ], { duration: 320, easing: 'cubic-bezier(0, .55, .45, 1)', fill: 'backwards' });
         made.push(w);
         return { li: li, wrap: w, s: s };
       });
@@ -883,25 +888,25 @@
       lab.style.top = (D.slot(0).top + D.size().h + 44) + 'px';
       document.body.appendChild(lab);
       made.push(lab);
-      lab.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, delay: 120, fill: 'both' });
+      lab.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, delay: 380, fill: 'both' });
 
-      // раздача — когда шрифты на месте и сетка больше не сдвинется
+      // раздача — сразу после доворота, когда шрифты на месте и сетка больше не сдвинется
       function deal() {
         if (done) return;
         cards.forEach(function (c, gi) {
           var r = c.li.querySelector('.card__preview').getBoundingClientRect();
           var a = c.wrap.animate([
-            { left: c.s.left + 'px', top: c.s.top + 'px', width: c.s.w + 'px', height: c.s.h + 'px', transform: 'rotate(' + c.s.r + 'deg)' },
-            { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', transform: 'rotate(0deg)' }
+            { left: c.s.left + 'px', top: c.s.top + 'px', width: c.s.w + 'px', height: c.s.h + 'px', transform: 'perspective(900px) rotate(' + c.s.r + 'deg) rotateY(0deg)' },
+            { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', transform: 'perspective(900px) rotate(0deg) rotateY(0deg)' }
           ], { duration: 700, delay: gi * 70, easing: 'cubic-bezier(.7, 0, .2, 1)', fill: 'both' });
           a.onfinish = function () { c.li.classList.add('lx-landed'); c.wrap.remove(); };
         });
         timer = setTimeout(finish, (cards.length - 1) * 70 + 700 + 500);
       }
-      var dealt = false;
-      function go() { if (!dealt) { dealt = true; setTimeout(deal, 150); } }
+      var dealt = false, t0 = performance.now();
+      function go() { if (!dealt) { dealt = true; setTimeout(deal, Math.max(0, 340 - (performance.now() - t0))); } }
       if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
-      setTimeout(go, 600);
+      setTimeout(go, 500);
     })();
 
     // === PAGE TRANSITIONS ===
