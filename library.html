@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- новогоднее оформление: само включается до 11 января 2027 и само выключается -->
-  <link rel="stylesheet" href="assets/festive.css" />
-  <script src="assets/festive.js"></script>
+  <link rel="stylesheet" href="assets/festive.css?v=34e109e6" />
+  <script src="assets/festive.js?v=0d98e746"></script>
   <title>Библиотека проектов · WwolDEM</title>
   <meta property="og:title" content="Библиотека проектов | WwolDEM">
   <meta property="og:description" content="Всё, что я сделал — от брендингов до платформ.">
@@ -15,7 +15,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/favicon/favicon.png">
   <link rel="apple-touch-icon" href="assets/favicon/favicon.png">
-  <script src="assets/projects-data.js"></script>
+  <script src="assets/projects-data.js?v=635dcbb4"></script>
   <script>
     // пришли с главной по «Вся библиотека проектов» — страница открывается с колоды карт
     (function () {
@@ -875,12 +875,12 @@
         w.style.width = s.w + 'px'; w.style.height = s.h + 'px';
         w.style.transform = 'perspective(900px) rotate(' + s.r + 'deg) rotateY(0deg)';
         // доворот с ребра: на главной колода ушла в ребро, здесь выходит уже лицом из библиотеки
-        w.animate([
+        var flip = w.animate([
           { transform: 'perspective(900px) rotate(' + s.r + 'deg) rotateY(-90deg)' },
           { transform: 'perspective(900px) rotate(' + s.r + 'deg) rotateY(0deg)' }
         ], { duration: 320, easing: 'cubic-bezier(0, .55, .45, 1)', fill: 'backwards' });
         made.push(w);
-        return { li: li, wrap: w, s: s };
+        return { li: li, wrap: w, s: s, flip: flip };
       });
       var lab = document.createElement('div');
       lab.className = 'deck-label';
@@ -890,9 +890,12 @@
       made.push(lab);
       lab.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, delay: 380, fill: 'both' });
 
-      // раздача — сразу после доворота, когда шрифты на месте и сетка больше не сдвинется
+      var dealt = false;
+      function settle(list) { return Promise.all(list.map(function (a) { return a.finished.catch(function () {}); })); }
       function deal() {
-        if (done) return;
+        if (done || dealt) return;
+        dealt = true;
+        var deals = [];
         cards.forEach(function (c, gi) {
           var r = c.li.querySelector('.card__preview').getBoundingClientRect();
           var a = c.wrap.animate([
@@ -900,13 +903,20 @@
             { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', transform: 'perspective(900px) rotate(0deg) rotateY(0deg)' }
           ], { duration: 700, delay: gi * 70, easing: 'cubic-bezier(.7, 0, .2, 1)', fill: 'both' });
           a.onfinish = function () { c.li.classList.add('lx-landed'); c.wrap.remove(); };
+          deals.push(a);
         });
-        timer = setTimeout(finish, (cards.length - 1) * 70 + 700 + 500);
+        // финал — когда легла последняя карта и доиграли буквы заголовка, счётчик и фильтры
+        var css = document.getAnimations().filter(function (a) { return (a.animationName || '').indexOf('lx-') === 0; });
+        settle(deals.concat(css)).then(function () { setTimeout(finish, 250); });
+        timer = setTimeout(finish, 6000); // страховка: вкладка в фоне, кадры стоят
       }
-      var dealt = false, t0 = performance.now();
-      function go() { if (!dealt) { dealt = true; setTimeout(deal, Math.max(0, 340 - (performance.now() - t0))); } }
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
-      setTimeout(go, 500);
+      // раздача — сразу как карты довернулись лицом; шрифты ждём не дольше 300 мс, чтобы колода не стояла
+      var fonts = new Promise(function (ok) {
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(ok);
+        setTimeout(ok, 300);
+      });
+      Promise.all([settle(cards.map(function (c) { return c.flip; })), fonts]).then(deal);
+      setTimeout(deal, 2500); // страховка
     })();
 
     // === PAGE TRANSITIONS ===

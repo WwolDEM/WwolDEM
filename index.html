@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- новогоднее оформление: само включается до 11 января 2027 и само выключается -->
-  <link rel="stylesheet" href="assets/festive.css" />
-  <script src="assets/festive.js"></script>
+  <link rel="stylesheet" href="assets/festive.css?v=34e109e6" />
+  <script src="assets/festive.js?v=0d98e746"></script>
   <title>WwolDEM — дизайнер · Москва</title>
   <meta property="og:title" content="WwolDEM — дизайнер">
   <meta property="og:description" content="Всё начинается с Demo. Портфолио дизайнера из Москвы.">
@@ -1968,7 +1968,7 @@
     </div>
   </div>
 
-  <script src="assets/projects-data.js"></script>
+  <script src="assets/projects-data.js?v=635dcbb4"></script>
   <script>
     'use strict';
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2355,7 +2355,11 @@
         e.preventDefault();
         e.stopPropagation(); // общий переход страниц здесь не нужен
         busy = true;
-        var D = window.DECK, ease = 'cubic-bezier(.7, 0, .2, 1)';
+        var D = window.DECK, ease = 'cubic-bezier(.7, 0, .2, 1)', flips = [];
+        // библиотека начинает грузиться сразу, пока идёт анимация
+        var pf = document.createElement('link');
+        pf.rel = 'prefetch'; pf.href = 'library.html';
+        document.head.appendChild(pf);
         var cards = Array.prototype.slice.call(document.querySelectorAll('.works__grid > .card'));
         var n = cards.length, made = [], hidden = [];
         var ids = cards.map(function (c) {
@@ -2389,10 +2393,10 @@
             { transform: tilt }
           ], { duration: 560, delay: 1000, easing: 'cubic-bezier(.45, 0, .2, 1)' });
           // переворот на ребро: в этот момент открывается библиотека и докручивает карты уже своей стороной
-          wrap.animate([
+          flips.push(wrap.animate([
             { transform: tilt },
             { transform: 'perspective(900px) rotate(' + s.r + 'deg) rotateY(90deg)' }
-          ], { duration: 260, delay: 1580, easing: 'cubic-bezier(.55, 0, 1, .45)', fill: 'forwards' });
+          ], { duration: 260, delay: 1580, easing: 'cubic-bezier(.55, 0, 1, .45)', fill: 'forwards' }));
         });
 
         var lab = document.createElement('div');
@@ -2404,7 +2408,12 @@
           { duration: 400, delay: 500, easing: 'ease', fill: 'both' });
 
         try { sessionStorage.setItem('lib-handoff', JSON.stringify(ids)); } catch (_) {}
-        setTimeout(function () { window.location.href = 'library.html'; }, 1850);
+        // в библиотеку — только когда последняя карта действительно ушла в ребро (а не по часам:
+        // на слабом телефоне анимация может отставать от таймера)
+        var gone = false;
+        function go() { if (gone) return; gone = true; window.location.href = 'library.html'; }
+        Promise.all(flips.map(function (a) { return a.finished; })).then(function () { setTimeout(go, 40); }, go);
+        setTimeout(go, 5000); // страховка: вкладка в фоне, кадры стоят
 
         // вернулись кнопкой «назад» из кэша — всё убрать
         window.addEventListener('pageshow', function (ev) {
