@@ -21,24 +21,32 @@ window.PROJECTS = [
   // Новые записи дописывай сюда — плитка в библиотеке появится автоматически.
 ];
 
-// акцентный цвет каждого проекта — из него собирается шторка перехода «главная → библиотека»
-window.PROJECT_COLORS = {
-  mindstack: '#F2F2F2', marathon: '#FF6B00', paulrand: '#E8321A', museum: '#C9A84C',
-  trifonai: '#39FF14', blaze: '#D8452B', neondarkfantasy: '#E0A35A', bnd: '#F9D3DF'
-};
-
-// шторка: одна колонка = один проект библиотеки, подпись снизу вверх
-window.buildCurtain = function (box) {
-  window.PROJECTS.forEach(function (p, i) {
-    var col = document.createElement('i');
-    col.style.background = window.PROJECT_COLORS[p.id] || '#2ec796';
-    col.style.setProperty('--i', i);
-    var t = document.createElement('span');
-    t.textContent = String(i + 1).padStart(2, '0') + ' · ' + p.title;
-    col.appendChild(t);
-    box.appendChild(col);
-  });
-  return box;
+// колода для перехода «главная → библиотека»: одна раскладка на обеих страницах, чтобы кадры совпали
+window.DECK = {
+  tilt: [-4, 3, -7, 5, -2, 6, -5, 2],
+  size: function () {
+    var w = Math.round(Math.min(340, window.innerWidth * 0.7));
+    return { w: w, h: Math.round(w * 0.62) };
+  },
+  // место в колоде: 0 — верхняя карта
+  slot: function (i) {
+    var s = this.size(), k = Math.min(i, 7);
+    return { left: (window.innerWidth - s.w) / 2 + (k - 3.5) * 2.2, top: (window.innerHeight - s.h) / 2 - 30 + (k - 3.5) * 1.6,
+      w: s.w, h: s.h, r: this.tilt[k] };
+  },
+  label: function () { return 'вся библиотека · ' + String(window.PROJECTS.length).padStart(2, '0'); },
+  // копия превью карточки в отдельной «карте»
+  card: function (preview, z) {
+    var wrap = document.createElement('div');
+    wrap.className = 'deck-card';
+    wrap.style.zIndex = z;
+    var cl = preview.cloneNode(true);
+    cl.removeAttribute('id');
+    cl.querySelectorAll('img').forEach(function (im) { im.loading = 'eager'; });
+    wrap.appendChild(cl);
+    document.body.appendChild(wrap);
+    return wrap;
+  }
 };
 
 // категории записи всегда массивом: cat может быть строкой или списком

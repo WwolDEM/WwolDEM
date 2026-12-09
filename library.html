@@ -17,11 +17,12 @@
   <link rel="apple-touch-icon" href="assets/favicon/favicon.png">
   <script src="assets/projects-data.js"></script>
   <script>
-    // пришли с главной по «Вся библиотека проектов» — страница открывается из-под шторки
+    // пришли с главной по «Вся библиотека проектов» — страница открывается с колоды карт
     (function () {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       try {
-        if (sessionStorage.getItem('lib-handoff')) { sessionStorage.removeItem('lib-handoff'); document.documentElement.classList.add('lib-intro'); }
+        var v = sessionStorage.getItem('lib-handoff');
+        if (v) { sessionStorage.removeItem('lib-handoff'); window.LIB_HANDOFF = v; document.documentElement.classList.add('lib-intro'); }
       } catch (e) {}
     })();
   </script>
@@ -166,29 +167,30 @@
     .lib-hero__count { font-family: var(--font-ui); font-size: 13px; color: var(--accent); margin-top: 32px; }
     .lib-hero__text { font-weight: 300; font-size: 15px; color: var(--text-muted); margin-top: 10px; }
 
-    /* шторка перехода «главная → библиотека»: колонки цветов проектов */
-    .curtain { position: fixed; inset: 0; z-index: 100000; display: flex; pointer-events: none; }
-    .curtain i { flex: 1 1 0; min-width: 0; position: relative; display: block; box-shadow: inset -1px 0 0 rgba(10,10,10,0.35); }
-    .curtain span { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%) rotate(180deg); writing-mode: vertical-rl;
-      font-family: var(--font-ui); font-weight: 700; font-size: clamp(11px, 1vw, 14px); letter-spacing: 0.14em; text-transform: uppercase; color: #0a0a0a; white-space: nowrap; }
+    /* колода перехода «главная → библиотека» */
+    .deck-bg { position: fixed; inset: 0; z-index: 100000; background: #000; pointer-events: none; }
+    .deck-card { position: fixed; overflow: hidden; border-radius: 10px; pointer-events: none; transform-origin: 50% 120%;
+      box-shadow: 0 24px 48px rgba(0,0,0,0.55); }
+    .deck-card > .card__preview { position: absolute !important; inset: 0; width: 100% !important; height: 100% !important; margin: 0; transform: none !important; transition: none !important; }
+    .deck-label { position: fixed; left: 0; right: 0; z-index: 100020; text-align: center; pointer-events: none;
+      font-family: var(--font-ui); font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: #2ec796; }
 
-    /* вступление после шторки: колонки уезжают вверх, буквы заголовка встают, плитки раскладываются.
-       Только «from» — конец как без вступления; после него все lx-* снимаются */
-    html.lib-intro .curtain i { animation: lx-lift .62s cubic-bezier(.7, 0, .2, 1) calc(.1s + var(--i) * .045s) both; }
-    html.lib-intro .curtain span { animation: lx-fadeout .25s ease calc(.05s + var(--i) * .045s) both; }
+    /* вступление после колоды: карты раздаются по местам, буквы заголовка встают по одной.
+       Только «from» — конец как без вступления; после него все lx-* снимаются вместе с классом */
     html.lib-intro .nav { animation: lx-drop .6s cubic-bezier(.2, .8, .2, 1) .45s both; }
     .lx-ch { display: inline-block; }
     html.lib-intro .lx-ch { animation: lx-letter .8s cubic-bezier(.2, .8, .2, 1) calc(.3s + var(--k) * .045s) both; }
     html.lib-intro .lib-hero__count { animation: lx-up .5s cubic-bezier(.2, .8, .2, 1) .75s both; }
     html.lib-intro .lib-hero__text { animation: lx-up .5s cubic-bezier(.2, .8, .2, 1) .85s both; }
     html.lib-intro .chips { animation: lx-up .5s cubic-bezier(.2, .8, .2, 1) .95s both; }
-    html.lib-intro .lib-grid > li { animation: lx-card .75s cubic-bezier(.2, .8, .2, 1) calc(1s + var(--i, 0) * .07s) both; }
-    @keyframes lx-lift    { to { transform: translateY(-100%); } }
-    @keyframes lx-fadeout { to { opacity: 0; } }
+    /* плитка ждёт свою карту: превью скрыто, подпись проявляется, когда карта легла */
+    html.lib-intro .lib-grid > li .card__preview { visibility: hidden; }
+    html.lib-intro .lib-grid > li .card > :not(.card__preview) { opacity: 0; transform: translateY(10px); transition: opacity .4s ease, transform .4s ease; }
+    html.lib-intro .lib-grid > li.lx-landed .card__preview { visibility: visible; }
+    html.lib-intro .lib-grid > li.lx-landed .card > :not(.card__preview) { opacity: 1; transform: none; }
     @keyframes lx-drop    { from { transform: translateY(-100%); } }
     @keyframes lx-letter  { from { opacity: 0; transform: translateY(70%) rotate(10deg); filter: blur(6px); } }
     @keyframes lx-up      { from { opacity: 0; transform: translateY(18px); } }
-    @keyframes lx-card    { from { opacity: 0; transform: translateY(60px) scale(.94); } }
 
     /* ============================================================
        ФИЛЬТРЫ
@@ -547,14 +549,6 @@
     <span class="cursor__coords"><span id="curX">X: 0</span><span id="curY">Y: 0</span></span>
   </div>
 
-  <div class="curtain" id="curtain" aria-hidden="true"></div>
-  <script>
-    (function () {
-      var c = document.getElementById('curtain');
-      if (document.documentElement.classList.contains('lib-intro')) window.buildCurtain(c); else c.remove();
-    })();
-  </script>
-
   <nav class="nav" id="nav">
     <div class="container nav__inner">
       <a href="index.html#works" class="nav__back">← WwolDEM</a>
@@ -830,7 +824,7 @@
       document.addEventListener('mouseenter', function () { cur.style.opacity = ring.style.opacity = ''; });
     })();
 
-    // вступление библиотеки после шторки с главной: буквы заголовка встают по одной, плитки раскладываются
+    // вступление библиотеки после колоды с главной: карты раздаются по местам, буквы заголовка встают по одной
     (function () {
       var root = document.documentElement;
       if (!root.classList.contains('lib-intro')) return;
@@ -846,22 +840,68 @@
         sp.textContent = ch;
         title.appendChild(sp);
       });
-      var done = false;
+
+      var D = window.DECK, made = [], done = false, timer = 0;
+      var lis = Array.prototype.slice.call(document.querySelectorAll('#libGrid > li'));
+      var order = [];
+      try { order = JSON.parse(window.LIB_HANDOFF) || []; } catch (e) {}
+      // место карты в колоде — как на главной; кого там не было, тот снизу
+      function deckIndex(li, gi) {
+        var k = order.indexOf(li.querySelector('.card').dataset.id);
+        return k < 0 ? order.length + gi : k;
+      }
+
       function finish() {
         if (done) return;
         done = true;
+        clearTimeout(timer);
+        made.forEach(function (m) { m.remove(); });
         root.classList.remove('lib-intro'); // вместе с классом снимаются все lx-* — страница ровно как без вступления
+        lis.forEach(function (li) { li.classList.remove('lx-landed'); });
         title.textContent = text;
         title.removeAttribute('aria-label');
-        var c = document.getElementById('curtain');
-        if (c) c.remove();
         removeEventListener('pointerdown', finish);
         removeEventListener('keydown', finish);
       }
       addEventListener('pointerdown', finish);
       addEventListener('keydown', finish);
-      var cards = document.querySelectorAll('#libGrid > li').length;
-      setTimeout(finish, 1000 + Math.max(0, cards - 1) * 70 + 800);
+      if (!D || !Element.prototype.animate) { finish(); return; }
+
+      // колода стоит там же, где закончилась на главной
+      var cards = lis.map(function (li, gi) {
+        var k = deckIndex(li, gi), s = D.slot(k);
+        var w = D.card(li.querySelector('.card__preview'), 100001 + lis.length - k);
+        w.style.left = s.left + 'px'; w.style.top = s.top + 'px';
+        w.style.width = s.w + 'px'; w.style.height = s.h + 'px';
+        w.style.transform = 'rotate(' + s.r + 'deg)';
+        made.push(w);
+        return { li: li, wrap: w, s: s };
+      });
+      var lab = document.createElement('div');
+      lab.className = 'deck-label';
+      lab.textContent = D.label();
+      lab.style.top = (D.slot(0).top + D.size().h + 44) + 'px';
+      document.body.appendChild(lab);
+      made.push(lab);
+      lab.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, delay: 120, fill: 'both' });
+
+      // раздача — когда шрифты на месте и сетка больше не сдвинется
+      function deal() {
+        if (done) return;
+        cards.forEach(function (c, gi) {
+          var r = c.li.querySelector('.card__preview').getBoundingClientRect();
+          var a = c.wrap.animate([
+            { left: c.s.left + 'px', top: c.s.top + 'px', width: c.s.w + 'px', height: c.s.h + 'px', transform: 'rotate(' + c.s.r + 'deg)' },
+            { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', transform: 'rotate(0deg)' }
+          ], { duration: 700, delay: gi * 70, easing: 'cubic-bezier(.7, 0, .2, 1)', fill: 'both' });
+          a.onfinish = function () { c.li.classList.add('lx-landed'); c.wrap.remove(); };
+        });
+        timer = setTimeout(finish, (cards.length - 1) * 70 + 700 + 500);
+      }
+      var dealt = false;
+      function go() { if (!dealt) { dealt = true; setTimeout(deal, 150); } }
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
+      setTimeout(go, 600);
     })();
 
     // === PAGE TRANSITIONS ===

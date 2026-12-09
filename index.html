@@ -753,11 +753,13 @@
       .card__preview--bnd .bnd-title { font-size: 22px; }
       .card__preview--bnd .bnd-sub { display: none; }
     }
-    /* шторка перехода «главная → библиотека»: колонки цветов проектов */
-    .curtain { position: fixed; inset: 0; z-index: 100000; display: flex; pointer-events: none; }
-    .curtain i { flex: 1 1 0; min-width: 0; position: relative; display: block; box-shadow: inset -1px 0 0 rgba(10,10,10,0.35); }
-    .curtain span { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%) rotate(180deg); writing-mode: vertical-rl;
-      font-family: var(--font-ui); font-weight: 700; font-size: clamp(11px, 1vw, 14px); letter-spacing: 0.14em; text-transform: uppercase; color: #0a0a0a; white-space: nowrap; }
+    /* колода перехода «главная → библиотека» */
+    .deck-bg { position: fixed; inset: 0; z-index: 100000; background: #000; pointer-events: none; }
+    .deck-card { position: fixed; overflow: hidden; border-radius: 10px; pointer-events: none; transform-origin: 50% 120%;
+      box-shadow: 0 24px 48px rgba(0,0,0,0.55); }
+    .deck-card > .card__preview { position: absolute !important; inset: 0; width: 100% !important; height: 100% !important; margin: 0; transform: none !important; transition: none !important; }
+    .deck-label { position: fixed; left: 0; right: 0; z-index: 100020; text-align: center; pointer-events: none;
+      font-family: var(--font-ui); font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: #2ec796; }
 
     /* превью Neon Dark Fantasy на две колонки: обложка мода, готика, текстуры «было → стало», искры */
     .card__preview--ndfw { background: #0B0714; }
@@ -2342,35 +2344,68 @@
     })();
 
     // === ПЕРЕХОД В БИБЛИОТЕКУ ===
-    // колонки цветов всех проектов падают сверху, библиотека открывается из-под них (флаг lib-handoff)
+    // превью всех карточек слетаются в колоду, колода раскрывается веером —
+    // библиотека открывается с той же колоды и раздаёт карты по местам (флаг lib-handoff с порядком карт)
     (function () {
       var link = document.querySelector('a.library-link');
-      if (!link || !window.buildCurtain || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate) return;
+      if (!link || !window.DECK || window.matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate) return;
       var busy = false;
       link.addEventListener('click', function (e) {
         if (busy || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
         e.stopPropagation(); // общий переход страниц здесь не нужен
         busy = true;
-        var c = document.createElement('div');
-        c.className = 'curtain';
-        c.setAttribute('aria-hidden', 'true');
-        window.buildCurtain(c);
-        document.body.appendChild(c);
-        var cols = c.children, n = cols.length;
-        Array.prototype.forEach.call(cols, function (col, i) {
-          col.animate([{ transform: 'translateY(-100%)' }, { transform: 'none' }],
-            { duration: 560, delay: i * 45, easing: 'cubic-bezier(.7, 0, .2, 1)', fill: 'both' });
-          col.firstChild.animate([
-            { opacity: 0, transform: 'translateX(-50%) translateY(28px) rotate(180deg)' },
-            { opacity: 1, transform: 'translateX(-50%) rotate(180deg)' }
-          ], { duration: 380, delay: i * 45 + 300, easing: 'cubic-bezier(.2, .8, .2, 1)', fill: 'both' });
+        var D = window.DECK, ease = 'cubic-bezier(.7, 0, .2, 1)';
+        var cards = Array.prototype.slice.call(document.querySelectorAll('.works__grid > .card'));
+        var n = cards.length, made = [], hidden = [];
+        var ids = cards.map(function (c) {
+          var p = window.PROJECTS.filter(function (x) { return x.page === c.getAttribute('href'); })[0];
+          return p ? p.id : '';
         });
-        try { sessionStorage.setItem('lib-handoff', '1'); } catch (_) {}
-        setTimeout(function () { window.location.href = 'library.html'; }, (n - 1) * 45 + 560 + 260);
+
+        var bg = document.createElement('div');
+        bg.className = 'deck-bg';
+        document.body.appendChild(bg);
+        bg.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, easing: 'ease', fill: 'both' });
+
+        cards.forEach(function (card, i) {
+          var prev = card.querySelector('.card__preview');
+          var r = prev.getBoundingClientRect(), s = D.slot(i);
+          var wrap = D.card(prev, 100001 + n - i);
+          made.push(wrap);
+          prev.style.visibility = 'hidden';
+          hidden.push(prev);
+          // слетаются в колоду
+          wrap.animate([
+            { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', transform: 'rotate(0deg)' },
+            { left: s.left + 'px', top: s.top + 'px', width: s.w + 'px', height: s.h + 'px', transform: 'rotate(' + s.r + 'deg)' }
+          ], { duration: 650, delay: i * 45, easing: ease, fill: 'both' });
+          // веер: колода раскрывается и собирается обратно
+          var spread = i - (n - 1) / 2;
+          wrap.animate([
+            { transform: 'rotate(' + s.r + 'deg)' },
+            { transform: 'translateX(' + (spread * 20) + 'px) rotate(' + (spread * 7) + 'deg)', offset: 0.5 },
+            { transform: 'rotate(' + s.r + 'deg)' }
+          ], { duration: 560, delay: 1000, easing: 'cubic-bezier(.45, 0, .2, 1)' });
+        });
+
+        var lab = document.createElement('div');
+        lab.className = 'deck-label';
+        lab.textContent = D.label();
+        lab.style.top = (D.slot(0).top + D.size().h + 44) + 'px';
+        document.body.appendChild(lab);
+        lab.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'none' }],
+          { duration: 400, delay: 500, easing: 'ease', fill: 'both' });
+
+        try { sessionStorage.setItem('lib-handoff', JSON.stringify(ids)); } catch (_) {}
+        setTimeout(function () { window.location.href = 'library.html'; }, 1620);
+
+        // вернулись кнопкой «назад» из кэша — всё убрать
         window.addEventListener('pageshow', function (ev) {
           if (!ev.persisted) return;
-          c.remove(); busy = false;
+          made.forEach(function (w) { w.remove(); });
+          hidden.forEach(function (p) { p.style.visibility = ''; });
+          bg.remove(); lab.remove(); busy = false;
         }, { once: true });
       });
     })();
