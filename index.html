@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- новогоднее оформление: само включается до 11 января 2027 и само выключается -->
+  <link rel="stylesheet" href="assets/festive.css" />
+  <script src="assets/festive.js"></script>
   <title>WwolDEM — дизайнер · Москва</title>
   <meta property="og:title" content="WwolDEM — дизайнер">
   <meta property="og:description" content="Всё начинается с Demo. Портфолио дизайнера из Москвы.">
@@ -17,7 +20,8 @@
         // переход к разделу (например, «← WwolDEM» из кейса ведёт к #works) — без вступления
         if (location.hash || window.matchMedia('(prefers-reduced-motion: reduce)').matches || sessionStorage.getItem('wdIntroShown')) return;
         sessionStorage.setItem('wdIntroShown', '1');
-        document.documentElement.classList.add('wd-intro');
+        // в новогодний сезон (класс festive ставит assets/festive.js выше) — своё вступление-табло, иначе обычное
+        document.documentElement.classList.add(document.documentElement.classList.contains('festive') ? 'wd-intro-fx' : 'wd-intro');
       } catch (e) {}
     })();
   </script>
@@ -2127,7 +2131,7 @@
       function startCounts() {
         nums.forEach(function (el) { animateCount(el, +el.dataset.count, 1200); });
       }
-      if (document.documentElement.classList.contains('wd-intro')) {
+      if (document.documentElement.classList.contains('wd-intro') || document.documentElement.classList.contains('wd-intro-fx')) {
         document.addEventListener('wdintro:done', function () { setTimeout(startCounts, 700); }, { once: true });
       } else {
         setTimeout(startCounts, 900);
@@ -2609,6 +2613,7 @@
         },
         clear: function () { body.innerHTML = ''; }
       };
+      window.WD_TERMINAL = { commands: COMMANDS, print: printLine }; // сюда добавляются сезонные команды (assets/festive.js)
 
       input.addEventListener('keydown', function (e) {
         if (e.key !== 'Enter') return;

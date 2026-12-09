@@ -1,0 +1,110 @@
+/* ============================================================
+   Новогоднее оформление WwolDEM — «табло под Новый год».
+   Все правила работают только при html.festive (и кнопка — при html.fx-period).
+   Без классов сайт выглядит ровно как всегда.
+   ============================================================ */
+
+/* всё праздничное, что вставляет festive.js, скрыто без класса */
+html:not(.festive) .fx-only { display: none !important; }
+
+/* ---------- кнопка ❄ off / on ---------- */
+.fx-toggle { display: none; }
+html.fx-period .fx-toggle {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 28px; padding: 0 9px; margin-left: 14px;
+  font-family: var(--font-ui, monospace); font-size: 10px; letter-spacing: 0.06em; line-height: 1;
+  color: var(--text-muted, #8a8a8a); background: transparent;
+  border: 1px solid var(--border, rgba(255,255,255,0.12)); border-radius: 0;
+  white-space: nowrap; transition: color 0.2s ease, border-color 0.2s ease;
+}
+/* на телефоне в шапке тесно: только снежинка */
+@media (max-width: 900px) {
+  html.fx-period .nav__right .fx-toggle { margin-left: 10px; padding: 0; width: 28px; }
+  html.fx-period .nav__right .fx-toggle .fx-toggle__t { display: none; }
+}
+html.fx-period .fx-toggle:hover { color: #2ec796; border-color: #2ec796; }
+html.fx-period .nav__status .fx-toggle { margin: 0 14px 0 0; }
+html.fx-period .fx-toggle--float { position: fixed; right: 16px; bottom: 16px; z-index: 120; background: #0a0a0a; }
+
+/* ---------- снег ---------- */
+.fx-snow { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 50; pointer-events: none; }
+
+/* ---------- гирлянды: провод с провисами и LED-лампы ---------- */
+.fx-lights { position: relative; pointer-events: none; }
+.fx-lights .fx-wire { position: absolute; left: 0; top: 0; overflow: visible; }
+.fx-lights .fx-wire path { fill: none; stroke: rgba(255,255,255,0.22); stroke-width: 1px; }
+.fx-lights i { position: absolute; width: 8px; height: 8px; margin: -1px 0 0 -4px; border-radius: 50%; background: #2ec796;
+  animation: fx-led 2.4s steps(1, end) infinite; animation-delay: calc(var(--i) * -150ms); }
+@keyframes fx-led {
+  0%   { background: #2ec796; box-shadow: 0 0 8px 1px rgba(46,199,150,0.8); }
+  30%  { background: #ffffff; box-shadow: 0 0 8px 1px rgba(255,255,255,0.6); }
+  60%  { background: #2ec796; box-shadow: 0 0 8px 1px rgba(46,199,150,0.8); }
+  85%  { background: #1c4a3c; box-shadow: none; }
+}
+/* под вордмарком: −28 + 18 + 10 = 0 — подзаголовок не сдвигается */
+.fx-garland { height: 18px; margin: -28px 0 10px; max-width: 100%; transition: opacity 0.6s ease; }
+/* пока на главной идёт вступление — гирлянды нет, появляется вместе с вордмарком */
+html.wd-intro:not(.wd-intro-end) .fx-garland { opacity: 0; }
+/* под шапкой сайта, на всю ширину */
+.fx-navlights { position: absolute; left: 0; right: 0; top: 100%; height: 16px; margin-top: -3px; }
+.fx-navlights i { width: 7px; height: 7px; margin-left: -3.5px; animation-duration: 3.2s; }
+
+/* ---------- пиксельные шапочки ---------- */
+.fx-hat { position: absolute; z-index: 5; height: auto; aspect-ratio: 14 / 10; pointer-events: none; overflow: visible; }
+html.festive .nav__logo, html.festive .hero__title .title-a { position: relative; } /* .card__idx и так absolute */
+/* размер и место считает festive.js по самой первой букве: опушка ложится на верх буквы, по её центру.
+   Наклон у всех один и тот же, вокруг середины опушки — шапочка не съезжает с буквы */
+.fx-hat { left: 0; top: 0; width: 1em; transform: rotate(-9deg); transform-origin: 43% 90%; visibility: hidden; }
+.fx-hat.is-placed { visibility: visible; }
+.fx-hat--lib { transition: opacity 0.4s ease; }
+html.lib-intro .fx-hat--lib { opacity: 0; }
+
+/* ---------- сугробы на превью карточек ---------- */
+.fx-cap { position: absolute; left: 0; right: 0; top: 0; height: 16px; z-index: 4; pointer-events: none; opacity: 0.92;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='48'%20height='16'%20shape-rendering='crispEdges'%3E%3Cg%20fill='%23ffffff'%3E%3Crect%20x='0'%20y='0'%20width='2'%20height='6'/%3E%3Crect%20x='2'%20y='0'%20width='2'%20height='8'/%3E%3Crect%20x='4'%20y='0'%20width='2'%20height='8'/%3E%3Crect%20x='6'%20y='0'%20width='2'%20height='10'/%3E%3Crect%20x='8'%20y='0'%20width='2'%20height='8'/%3E%3Crect%20x='10'%20y='0'%20width='2'%20height='6'/%3E%3Crect%20x='12'%20y='0'%20width='2'%20height='6'/%3E%3Crect%20x='14'%20y='0'%20width='2'%20height='4'/%3E%3Crect%20x='16'%20y='0'%20width='2'%20height='6'/%3E%3Crect%20x='18'%20y='0'%20width='2'%20height='8'/%3E%3Crect%20x='20'%20y='0'%20width='2'%20height='10'/%3E%3Crect%20x='22'%20y='0'%20width='2'%20height='10'/%3E%3Crect%20x='24'%20y='0'%20width='2'%20height='8'/%3E%3Crect%20x='26'%20y='0'%20width='2'%20height='6'/%3E%3Crect%20x='28'%20y='0'%20width='2'%20height='4'/%3E%3Crect%20x='30'%20y='0'%20width='2'%20height='4'/%3E%3Crect%20x='32'%20y='0'%20width='2'%20height='6'/%3E%3Crect%20x='34'%20y='0'%20width='2'%20height='8'/%3E%3Crect%20x='36'%20y='0'%20width='2'%20height='8'/%3E%3Crect%20x='38'%20y='0'%20width='2'%20height='6'/%3E%3Crect%20x='40'%20y='0'%20width='2'%20height='4'/%3E%3Crect%20x='42'%20y='0'%20width='2'%20height='6'/%3E%3Crect%20x='44'%20y='0'%20width='2'%20height='6'/%3E%3Crect%20x='46'%20y='0'%20width='2'%20height='8'/%3E%3Crect%20x='14'%20y='10'%20width='2'%20height='2'/%3E%3Crect%20x='34'%20y='12'%20width='2'%20height='2'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 48px 16px repeat-x; }
+
+/* ---------- отсчёт до 2027 в счётчиках hero ---------- */
+html.festive .hero__stats { flex-wrap: wrap; row-gap: 24px; }
+.hero__stats .fx-count b { font-family: var(--font-ui, monospace); font-weight: 700; color: #2ec796; letter-spacing: -0.02em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hero__stats .fx-count span { text-transform: uppercase; letter-spacing: 0.06em; }
+@media (max-width: 600px) {
+  .hero__stats .fx-count { flex-basis: 100%; padding-left: 0; border-left: none; }
+  .hero__stats .fx-count b { font-size: 24px; }
+}
+
+/* ---------- строка в бегущей ленте ---------- */
+.marquee__track .fx-mq { font-weight: 400; color: #2ec796; letter-spacing: 0.06em; }
+
+/* ---------- новогоднее вступление главной (вместо обычного, пока идёт сезон) ---------- */
+/* до появления табло экран просто тёмный; страховка — сама исчезает через 4 с */
+html.wd-intro-fx::after { content: ''; position: fixed; inset: 0; z-index: 99996; background: #0a0a0a; animation: fxi-cover .01s linear 4s forwards; }
+html.wd-intro-fx.fxi-on::after, html.wd-intro-end::after { display: none; }
+@keyframes fxi-cover { to { visibility: hidden; } }
+.fxi { position: fixed; inset: 0; z-index: 99997; pointer-events: none; }
+.fxi canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fxi p { position: absolute; left: 0; right: 0; margin: 0; text-align: center; font-family: var(--font-ui, monospace); font-size: 15px; letter-spacing: 0.32em; color: #2ec796; white-space: nowrap; }
+html.wd-intro-end .fxi { display: none !important; }
+/* hero проявляется, когда цифры осыпались */
+html.wd-intro-fx .hero .fade-up.d1 { animation-delay: 2.6s; }
+html.wd-intro-fx .hero .fade-up.d2 { animation-delay: 2.7s; }
+html.wd-intro-fx .hero .fade-up.d3 { animation-delay: 2.8s; }
+html.wd-intro-fx .hero .fade-up.d4 { animation-delay: 2.95s; }
+html.wd-intro-fx .hero .fade-up.d5 { animation-delay: 3.05s; }
+html.wd-intro-fx .hero .fade-up.d6 { animation-delay: 3.15s; }
+/* шапочки падают сверху и садятся на место */
+html.wd-intro-fx .fx-hat--title { animation: fxi-hat 0.8s cubic-bezier(.3, 1.35, .5, 1) 3.1s both; }
+html.wd-intro-fx .fx-hat--logo  { animation: fxi-hat-s 0.6s cubic-bezier(.3, 1.35, .5, 1) 3.4s both; }
+@keyframes fxi-hat   { from { opacity: 0; transform: translateY(-70vh) rotate(50deg); } to { opacity: 1; transform: translateY(0) rotate(-9deg); } }
+@keyframes fxi-hat-s { from { opacity: 0; transform: translateY(-40px) rotate(40deg); } to { opacity: 1; transform: translateY(0) rotate(-9deg); } }
+/* гирлянды включаются лампа за лампой */
+html.wd-intro-fx .fx-lights i { animation: fx-led 2.4s steps(1, end) calc(var(--i) * -150ms) infinite, fxi-on .01s linear calc(3.3s + var(--i) * 40ms) both; }
+html.wd-intro-fx .fx-navlights i { animation: fx-led 3.2s steps(1, end) calc(var(--i) * -150ms) infinite, fxi-on .01s linear calc(2.9s + var(--i) * 25ms) both; }
+html.wd-intro-fx .fx-lights .fx-wire { animation: fxi-fade 0.4s ease 2.9s both; }
+@keyframes fxi-on   { from { opacity: 0; } }
+@keyframes fxi-fade { from { opacity: 0; } }
+
+/* ---------- «уменьшить движение»: гирлянды стоят, снег нарисован один раз ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .fx-lights i { animation: none; box-shadow: 0 0 6px rgba(46,199,150,0.6); }
+  .fx-lights i:nth-child(2n) { background: #ffffff; box-shadow: 0 0 6px rgba(255,255,255,0.5); }
+}
