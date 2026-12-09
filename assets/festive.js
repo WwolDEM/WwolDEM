@@ -437,7 +437,7 @@
     function render(t) {
       ctx.clearRect(0, 0, W, H);
       var bgA = t < 2300 ? 1 : Math.max(0, 1 - (t - 2300) / 600);
-      if (bgA > 0) { ctx.globalAlpha = bgA; ctx.fillStyle = '#0a0a0a'; ctx.fillRect(0, 0, W, H); }
+      if (bgA > 0) { ctx.globalAlpha = bgA; ctx.fillStyle = '#000000'; ctx.fillRect(0, 0, W, H); }
       var s = Math.max(2, Math.round(cell * 0.8)), inset = (cell - s) / 2;
       // само табло: тусклые ячейки
       var dimA = t < 2100 ? Math.min(1, t / 200) : Math.max(0, 1 - (t - 2100) / 400);
