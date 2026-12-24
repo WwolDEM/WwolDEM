@@ -1,0 +1,54 @@
+/* ============================================================
+   Карточка «Enter знакомства» в «Основных проектах» wwoldem.ru
+   Обычная карточка сетки: рамка, подпись и название — общие стили сайта, здесь только превью.
+   Без JS и в колоде «главная → библиотека» превью — красная обложка, как плитка в библиотеке
+   ============================================================ */
+@font-face { font-family: 'Onest'; font-weight: 100 900; font-display: swap; src: url(Onest-cyrillic.woff2) format('woff2');
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Onest'; font-weight: 100 900; font-display: swap; src: url(Onest-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212; }
+
+@font-face { font-family: 'Enter Cut'; font-weight: 100 900; font-display: swap; src: url(EnterCut.woff2) format('woff2'); }
+
+.card__preview--enter { background: #AD2A22; display: flex; align-items: center; justify-content: center; }
+.card__preview--enter .ec-cover { height: 68%; width: auto; }
+.card__preview--enter canvas, .card__preview--enter .ec-ui { display: none; }
+.card__preview--enter .card__fig { color: rgba(243,240,236,0.6); }
+.card__preview--enter .card__idx { color: rgba(243,240,236,0.22); }
+.card:hover .card__preview--enter { border-color: #F3F0EC; }
+
+/* живое превью: клавиатура и сообщение, которое никак не отправят */
+.card--enter.is-live .card__preview--enter { background: #BCD3E6; }
+.card--enter.is-live .ec-cover { display: none; }
+.card--enter.is-live canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+.card--enter.is-live .ec-ui { display: block; position: absolute; left: 32px; top: 34px; right: 32px; z-index: 2; color: #1D1B1B; pointer-events: none; }
+.card--enter.is-live .card__fig { color: rgba(29,27,27,0.6); }
+.card--enter.is-live .card__idx { color: rgba(29,27,27,0.16); }
+.card--enter.is-live:hover .card__idx { color: rgba(29,27,27,0.6); }
+.card--enter.is-live .card__preview::after { display: none; } /* мятная плёнка наведения на голубом грязнит цвет */
+
+.ec-logo { display: flex; align-items: flex-end; gap: 12px; }
+.ec-logo svg { display: block; width: auto; }
+.ec-logo svg:first-child { height: 40px; }
+.ec-logo svg:last-child { height: 25px; }
+/* буквы как у надписей ENTER и «МЭТЧ!»: свой шрифт из Onest с вырезанным от руки контуром, у каждой буквы три варианта */
+.ec-msg { margin: 18px 0 0; font: 400 42px/1.02 'Enter Cut', 'Onest', system-ui, sans-serif; font-synthesis: none; min-height: 1.02em; color: #1D1B1B; white-space: nowrap; }
+.ec-caret { display: inline-block; width: .09em; height: .86em; margin-left: .06em; background: #AD2A22; vertical-align: -.1em; animation: ec-blink 1s steps(1) infinite; }
+@keyframes ec-blink { 50% { opacity: 0; } }
+
+@media (max-width: 900px) {
+  .card--enter.is-live .ec-ui { left: 20px; top: 26px; right: 20px; }
+  .ec-logo { gap: 9px; }
+  .ec-logo svg:first-child { height: 28px; }
+  .ec-logo svg:last-child { height: 17px; }
+  .ec-msg { font-size: 34px; margin-top: 14px; }
+}
+@media (max-width: 700px) { .ec-msg, .card__preview--enter .card__fig { display: none; } } /* на телефоне — только рисованный логотип и клавиатура */
+@media (prefers-reduced-motion: reduce) { .ec-caret { animation: none; } }
+
+/* курсор сайта: мятный на голубом теряется */
+body:has(.card--enter.is-live .card__preview:hover) :is(.cursor, .cursor-ring) { --accent: #1D1B1B; --accent-dim: rgba(29,27,27,.14); }
+
+/* открытие карточки: превью раскрывается на весь экран */
+.ec-fly { position: fixed; z-index: 100001; pointer-events: none; transform-origin: 0 0; }
+.ec-stage { position: fixed; inset: 0; z-index: 100000; width: 100%; height: 100%; }

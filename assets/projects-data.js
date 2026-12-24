@@ -16,7 +16,7 @@ window.PROJECTS = [
     page:'blaze.html', blurb:'Бренд одежды и снаряжения для туризма' },
   { id:'neondarkfantasy', title:'Neon Dark Fantasy', cat:'Моддинг', year:2026, status:'wip',
     page:'neondarkfantasy.html', blurb:'Визуальный мод для Ale & Tale Tavern в стиле Dark Fantasy' },
-  { id:'bnd', title:'B&D знакомства', cat:['Продукт', 'Веб-сервис'], year:2026, status:'live',
+  { id:'bnd', title:'Enter знакомства', cat:['Продукт', 'Веб-сервис'], year:2026, status:'live',
     page:'bnd.html', site:'https://bnd-znakomstva.ru/', blurb:'Сайт знакомств для студентов колледжа: от идеи до живого сервиса' }
   // Новые записи дописывай сюда — плитка в библиотеке появится автоматически.
 ];

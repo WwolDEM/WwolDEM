@@ -15,7 +15,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" href="assets/favicon/favicon.png">
   <link rel="apple-touch-icon" href="assets/favicon/favicon.png">
-  <script src="assets/projects-data.js?v=635dcbb4"></script>
+  <script src="assets/projects-data.js?v=2ecf0ff3"></script>
   <script>
     // пришли с главной по «Вся библиотека проектов» — страница открывается с колоды карт
     (function () {
@@ -351,17 +351,14 @@
     .card:hover .card__preview--ndf { border-color: #E0A35A; }
     .card__preview--ndf .card__fig { color: rgba(243,233,214,0.4); }
     .card__preview--ndf .card__idx { color: rgba(243,233,214,0.14); }
-    /* превью B&D знакомства — банан → розовый, чёрное сердце, узкий капс */
-    .card__preview--bnd { background: linear-gradient(135deg, #FFF4CC, #F9D3DF); display: flex; align-items: center; justify-content: center; }
-    .card__preview--bnd .bnd-center { position: relative; z-index: 2; text-align: center; }
-    .card__preview--bnd .bnd-mark { width: 84px; height: 84px; display: block; margin: 0 auto; fill: #111111; transition: transform 0.4s ease; }
-    .card:hover .card__preview--bnd .bnd-mark { transform: scale(1.08); }
-    .card__preview--bnd .bnd-title { font-family: var(--font-ui); font-weight: 700; font-size: 10px; color: #111111; margin-top: 16px; letter-spacing: 0.12em; }
-    .card:hover .card__preview--bnd { border-color: #111111; }
-    .card__preview--bnd .card__fig { color: rgba(17,17,17,0.5); }
-    .card__preview--bnd .card__idx { color: rgba(17,17,17,0.14); }
-    .card:hover .card__preview--bnd .card__idx { color: rgba(17,17,17,0.6); }
-
+    /* превью Enter знакомства: красное поле, белый знак */
+    .card__preview--enter { background: #AD2A22; display: flex; align-items: center; justify-content: center; }
+    .card__preview--enter img { height: 68%; width: auto; transition: transform 0.4s ease; }
+    .card:hover .card__preview--enter img { transform: scale(1.05); }
+    .card:hover .card__preview--enter { border-color: #F3F0EC; }
+    .card__preview--enter .card__fig { color: rgba(243,240,236,0.6); }
+    .card__preview--enter .card__idx { color: rgba(243,240,236,0.22); }
+    .card:hover .card__preview--enter .card__idx { color: rgba(243,240,236,0.8); }
 
     /* универсальное превью — для любой новой записи в PROJECTS */
     .card__preview--generic {
@@ -691,19 +688,10 @@
           box.appendChild(c);
         },
         bnd: function (box) {
-          box.classList.add('card__preview--bnd');
-          var c = el('div', 'bnd-center');
-          var ns = 'http://www.w3.org/2000/svg';
-          var svg = document.createElementNS(ns, 'svg');
-          svg.setAttribute('viewBox', '16 -4 128 128');
-          svg.setAttribute('class', 'bnd-mark');
-          svg.setAttribute('aria-hidden', 'true');
-          var heart = document.createElementNS(ns, 'path');
-          heart.setAttribute('d', 'M20 120 L20 40 A40 40 0 0 1 100 40 A40 40 0 0 1 100 120 Z');
-          svg.appendChild(heart);
-          c.appendChild(svg);
-          c.appendChild(el('div', 'bnd-title', 'ЗНАКОМСТВА ДЛЯ СВОИХ'));
-          box.appendChild(c);
+          box.classList.add('card__preview--enter');
+          var im = el('img');
+          im.src = 'assets/enter/cover.svg'; im.alt = '';
+          box.appendChild(im);
         }
       };
       function genericPreview(box, p) {
@@ -921,8 +909,8 @@
 
     // === PAGE TRANSITIONS ===
     (function () {
-      var PAGE_COLORS = { 'index.html': '#000000', 'mindstack.html': '#0A0A0A', 'marathon.html': '#0A0A0A', 'paulrand.html': '#ffffff', 'museum.html': '#1B2A4A', 'trifonai.html': '#0a0c0a', 'blaze.html': '#2B2B2B', 'library.html': '#000000' , 'neondarkfantasy.html': '#0B0714', 'bnd.html': '#F3F3F3'};
-      var PAGE_ACCENT = { 'index.html': '#2ec796', 'mindstack.html': '#ffffff', 'marathon.html': '#FF6B00', 'paulrand.html': '#E8321A', 'museum.html': '#C9A84C', 'trifonai.html': '#39ff14', 'blaze.html': '#D8452B', 'library.html': '#2ec796' , 'neondarkfantasy.html': '#E0A35A', 'bnd.html': '#111111'};
+      var PAGE_COLORS = { 'index.html': '#000000', 'mindstack.html': '#0A0A0A', 'marathon.html': '#0A0A0A', 'paulrand.html': '#ffffff', 'museum.html': '#1B2A4A', 'trifonai.html': '#0a0c0a', 'blaze.html': '#2B2B2B', 'library.html': '#000000' , 'neondarkfantasy.html': '#0B0714', 'bnd.html': '#F3F0EC'};
+      var PAGE_ACCENT = { 'index.html': '#2ec796', 'mindstack.html': '#ffffff', 'marathon.html': '#FF6B00', 'paulrand.html': '#E8321A', 'museum.html': '#C9A84C', 'trifonai.html': '#39ff14', 'blaze.html': '#D8452B', 'library.html': '#2ec796' , 'neondarkfantasy.html': '#E0A35A', 'bnd.html': '#AD2A22'};
       var overlay = document.createElement('div');
       overlay.className = 'transition-overlay';
       overlay.style.background = '#0a0a0a';
