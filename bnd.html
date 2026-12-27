@@ -266,6 +266,7 @@
   </style>
 </head>
 <body>
+<script src="assets/perehody.js?v=5a7cd36a"></script>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
     <g id="heart"><g transform="rotate(45) translate(-100 -100)"><path fill="currentColor" d="M112 0H188A12 12 0 0 1 200 12V188A12 12 0 0 1 188 200H12A12 12 0 0 1 0 188V112A12 12 0 0 1 12 100H94A6 6 0 0 0 100 94V12A12 12 0 0 1 112 0Z"/></g></g>
@@ -682,6 +683,7 @@
         if (!href) return;
         if (href.startsWith('#') || href.startsWith('http') || href.startsWith('mailto') || href.startsWith('tel') || link.hasAttribute('download') || link.getAttribute('target') === '_blank') return;
         e.preventDefault();
+        if (window.KEJS && window.KEJS(link, href)) return;
         var t = href.split('/').pop().split('?')[0].split('#')[0] || 'index.html';
         overlay.style.background = PAGE_COLORS[t] || '#0a0a0a';
         bar.style.background = PAGE_ACCENT[t] || '#2ec796';

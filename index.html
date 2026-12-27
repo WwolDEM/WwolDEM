@@ -17,6 +17,8 @@
     // вступление главной: один раз за сессию (перезагрузка и возврат из кейсов его не повторяют)
     (function () {
       try {
+        // вернулись из «Вспышек»: у этого перехода свой вход (assets/vspyshki/menu.js)
+        if (sessionStorage.getItem('vsp-p')) sessionStorage.setItem('wdIntroShown', '1');
         // переход к разделу (например, «← WwolDEM» из кейса ведёт к #works) — без вступления
         if (location.hash || window.matchMedia('(prefers-reduced-motion: reduce)').matches || sessionStorage.getItem('wdIntroShown')) return;
         sessionStorage.setItem('wdIntroShown', '1');
@@ -278,6 +280,21 @@
     .nav__links a:hover { color: var(--text); }
     .nav__links a.active { color: var(--text); }
     .nav__links a.active::before { opacity: 1; color: var(--accent); }
+    /* «вспышки»: раздел особенный, поэтому слово собрано из тех же букв разных материалов, что и на его странице */
+    .nav__links .vsp { --h: 15px; display: flex; align-items: center; }
+    .vsp span { display: flex; filter: drop-shadow(0 0 7px rgba(255, 196, 120, .22)); transition: filter .3s ease; }
+    .vsp i { display: block; height: var(--h); width: calc(var(--n) * var(--h) / 324); background: url(assets/vspyshki/slovo/menu.webp) calc(var(--x) * var(--h) / -324) 0 / calc(2340 * var(--h) / 324) var(--h) no-repeat; transition: transform .35s cubic-bezier(.3, 1.6, .5, 1); }
+    .vsp i:nth-child(1) { --x: 0; --n: 308; } .vsp i:nth-child(2) { --x: 308; --n: 289; } .vsp i:nth-child(3) { --x: 597; --n: 300; } .vsp i:nth-child(4) { --x: 897; --n: 402; }
+    .vsp i:nth-child(5) { --x: 1299; --n: 408; } .vsp i:nth-child(6) { --x: 1707; --n: 314; } .vsp i:nth-child(7) { --x: 2021; --n: 319; }
+    .vsp i:nth-child(n+2) { transition-delay: .03s; } .vsp i:nth-child(n+4) { transition-delay: .06s; } .vsp i:nth-child(n+6) { transition-delay: .09s; }
+    @media (hover: hover) { .vsp:hover span { filter: drop-shadow(0 0 10px rgba(255, 196, 120, .55)); } .vsp:hover i { transform: translateY(-2px); } .vsp:hover i:nth-child(even) { transform: translateY(1px); } }
+    /* раз в несколько секунд по буквам проходит отблеск */
+    @media (prefers-reduced-motion: no-preference) {
+      .vsp i { animation: vsp-blik 8s ease-in-out infinite; }
+      .vsp i:nth-child(1) { animation-delay: 3s; } .vsp i:nth-child(2) { animation-delay: 3.09s; } .vsp i:nth-child(3) { animation-delay: 3.18s; } .vsp i:nth-child(4) { animation-delay: 3.27s; }
+      .vsp i:nth-child(5) { animation-delay: 3.36s; } .vsp i:nth-child(6) { animation-delay: 3.45s; } .vsp i:nth-child(7) { animation-delay: 3.54s; }
+      @keyframes vsp-blik { 0%, 9%, 100% { filter: none; } 3.5% { filter: brightness(1.85) saturate(1.1); } }
+    }
     .nav__clock {
       font-family: var(--font-ui);
       font-size: 11px;
@@ -1205,11 +1222,19 @@
       .footer__cta { flex-direction: column; gap: 24px; }
     }
     @media (max-width: 480px) {
-      .nav__links { gap: 12px; }
-      .nav__links a { font-size: 10px; }
+      .nav__links { gap: 10px; }
+      .nav__links a { font-size: 10px; white-space: nowrap; }
+      /* пункты, логотип и кнопка снега в одну строку */
+      .nav__logo i { display: none; }
+      .nav__right { gap: 10px; }
       .nav__links a::before { display: none; }
+      .nav__links .vsp { --h: 11.5px; }
+      .nav__links a[href="#about"] { display: none; }   /* слову «вспышки» нужно место, а «обо мне» и так следующий экран */
       .contact-item__value { font-size: clamp(20px, 7vw, 28px); }
     }
+    /* четыре пункта меню на узких телефонах */
+    @media (max-width: 380px) { .nav__links { gap: 8px; } .nav__links a { font-size: 9px; } .nav__links .vsp { --h: 10px; } }
+    @media (max-width: 345px) { html.fx-period .nav__right .fx-toggle { display: none; } }
 
     /* ============================================================
        PREFERS-REDUCED-MOTION
@@ -1433,6 +1458,8 @@
   <link rel="stylesheet" href="assets/enter/enter-card.css?v=db068556">
 </head>
 <body>
+<script src="assets/perehody.js?v=5a7cd36a"></script>
+<script src="assets/vspyshki/perehod.js?v=bf6b8166"></script>
 
   <!-- декор -->
   <div class="grain" aria-hidden="true"></div>
@@ -1465,7 +1492,8 @@
         <div class="nav__links">
           <a href="#about" data-i="01">обо мне</a>
           <a href="#works" data-i="02">работы</a>
-          <a href="#контакты" data-i="03">контакты</a>
+          <a class="vsp" href="vspyshki.html" data-i="03" aria-label="вспышки"><span aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></a>
+          <a href="#контакты" data-i="04">контакты</a>
         </div>
         <div class="nav__clock"><span class="ping"></span>MSK <b id="clock">--:--:--</b></div>
       </div>
@@ -1888,7 +1916,7 @@
   <section id="контакты" class="contacts">
     <div class="container contacts__grid">
       <div class="contacts__left reveal">
-        <span class="contacts__label">[ 03 — контакты ]</span>
+        <span class="contacts__label">[ 04 — контакты ]</span>
         <h2 class="contacts__title">Есть проект<br />или идея?</h2>
         <p class="contacts__text">Напишите — соберём<br />что-нибудь настоящее.</p>
       </div>
@@ -2402,8 +2430,8 @@
 
     // === PAGE TRANSITIONS ===
     (function () {
-      var PAGE_COLORS = { 'index.html': '#000000', 'mindstack.html': '#0A0A0A', 'marathon.html': '#0A0A0A', 'paulrand.html': '#ffffff', 'museum.html': '#1B2A4A', 'trifonai.html': '#0a0c0a', 'blaze.html': '#2B2B2B', 'library.html': '#000000' , 'neondarkfantasy.html': '#0B0714', 'bnd.html': '#F3F0EC'};
-      var PAGE_ACCENT = { 'index.html': '#2ec796', 'mindstack.html': '#ffffff', 'marathon.html': '#FF6B00', 'paulrand.html': '#E8321A', 'museum.html': '#C9A84C', 'trifonai.html': '#39ff14', 'blaze.html': '#D8452B', 'library.html': '#2ec796' , 'neondarkfantasy.html': '#E0A35A', 'bnd.html': '#AD2A22'};
+      var PAGE_COLORS = { 'index.html': '#000000', 'mindstack.html': '#0A0A0A', 'marathon.html': '#0A0A0A', 'paulrand.html': '#ffffff', 'museum.html': '#1B2A4A', 'trifonai.html': '#0a0c0a', 'blaze.html': '#2B2B2B', 'library.html': '#000000' , 'neondarkfantasy.html': '#0B0714', 'bnd.html': '#F3F0EC', 'vspyshki.html': '#161312'};
+      var PAGE_ACCENT = { 'index.html': '#2ec796', 'mindstack.html': '#ffffff', 'marathon.html': '#FF6B00', 'paulrand.html': '#E8321A', 'museum.html': '#C9A84C', 'trifonai.html': '#39ff14', 'blaze.html': '#D8452B', 'library.html': '#2ec796' , 'neondarkfantasy.html': '#E0A35A', 'bnd.html': '#AD2A22', 'vspyshki.html': '#2dbd90'};
       var overlay = document.createElement('div');
       overlay.className = 'transition-overlay';
       overlay.style.background = '#0a0a0a';
@@ -2427,6 +2455,7 @@
         if (!href) return;
         if (href.startsWith('#') || href.startsWith('http') || href.startsWith('mailto') || href.startsWith('tel') || link.hasAttribute('download') || link.getAttribute('target') === '_blank') return;
         e.preventDefault();
+        if (window.KEJS && window.KEJS(link, href)) return;
         navigateTo(href);
       });
       document.body.classList.add('page-enter');
@@ -2836,5 +2865,6 @@
   </script>
 
   <script src="assets/enter/enter-card.js?v=44508a6b"></script>
+<script src="assets/vspyshki/menu.js?v=f15e5fce"></script>
 </body>
 </html>

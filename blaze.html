@@ -561,6 +561,7 @@
   </style>
 </head>
 <body>
+<script src="assets/perehody.js?v=5a7cd36a"></script>
 
   <div class="ix" aria-hidden="true"><i class="ix-half ix-half--l"></i><i class="ix-half ix-half--r"></i><i class="ix-mark"></i></div>
 
@@ -1146,6 +1147,7 @@
         if (!href) return;
         if (href.startsWith('#') || href.startsWith('http') || href.startsWith('mailto') || href.startsWith('tel') || link.hasAttribute('download') || link.getAttribute('target') === '_blank') return;
         e.preventDefault();
+        if (window.KEJS && window.KEJS(link, href)) return;
         navigateTo(href);
       });
       window.addEventListener('pageshow', function (e) {

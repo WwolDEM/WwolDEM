@@ -493,6 +493,7 @@
   </style>
 </head>
 <body>
+<script src="assets/perehody.js?v=5a7cd36a"></script>
 
   <!-- курсор: квадрат + кольцо-хвост + координаты (красный) -->
   <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
@@ -865,6 +866,7 @@
         if (!href) return;
         if (href.startsWith('#') || href.startsWith('http') || href.startsWith('mailto') || href.startsWith('tel') || link.hasAttribute('download') || link.getAttribute('target') === '_blank') return;
         e.preventDefault();
+        if (window.KEJS && window.KEJS(link, href)) return;
         navigateTo(href);
       });
       document.body.classList.add('page-enter');

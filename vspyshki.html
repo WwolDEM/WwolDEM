@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Вспышки · WwolDEM</title>
+<meta name="description" content="Вспышки: стили, которыми я загорался. Классика, ботаника, коллаж и то, что загорится дальше.">
+<meta property="og:title" content="Вспышки | WwolDEM">
+<meta property="og:description" content="Стили, которыми я загорался. Все сразу.">
+<meta property="og:image" content="https://wwoldem.ru/assets/vspyshki/og.jpg">
+<meta property="og:url" content="https://wwoldem.ru/vspyshki.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#161312">
+<link rel="icon" type="image/png" href="assets/favicon/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon/favicon.png">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=viaoda-libre:400|old-standard-tt:400,400i|prata:400|manrope:500|unbounded:900|ibm-plex-mono:400,500&display=swap">
+
+<script>
+/* ============================================================
+   ТЕКСТ: проверить. Все фразы страницы собраны здесь.
+   ============================================================ */
+const TEXT = {
+  back:    '← WwolDEM',
+  kla:     { h: 'Классика', p: 'Картины, статуи, скрипка, витражи. Одна буква W проходит через них все.', a: 'Смотреть' },
+  bot:     { h: 'Ботаника', p: 'Груша, ласточка, шишка и олива. Как в старых атласах растений.', a: 'Смотреть' },
+  kol:     { h: 'Коллаж', p: 'Гипс, рваная бумага и человек, который рассыпается на кубики.', a: 'Смотреть' },
+  soon:    'Страница скоро',                       // стоит вместо «Смотреть», пока внутренней страницы нет
+  film:    'Смотреть фильм, 35 секунд',
+  vez:     { h: 'Я везде вижу W', p: 'Среди звёзд, на крыле бабочки, в реке и в лампочке.', a: 'Смотреть\u00a0ролик, 40\u00a0секунд' },
+  posty:   ['Эта из звёзд', 'Эту носит бабочка', 'Эту вырыла река', 'Эта светится', 'Эта стоит сама', 'А эта моя'],
+  sle:     { h: 'Следующая', p: 'Ещё не загорелась. Можно примерить.', a: 'Примерить материал', back: 'Вернуться на сайт' },
+  close:   'Закрыть',
+  // подписи к музыке и снимку обязательны по лицензиям, их не сокращать
+  musFilm: 'Музыка: Vivaldi, Summer III (Presto), John Harrison with the Wichita State University Chamber Players, CC BY-SA 3.0',
+  musW:    'Музыка: П. И. Чайковский, «Танец Феи Драже», исполнение Kevin MacLeod (incompetech.com), CC BY 4.0, с изменениями',
+  reka:    'Contains modified Copernicus Sentinel data 2023',
+};
+// материалы, которые камень примеряет в конце: файл из assets/vspyshki/w и подпись
+const PRIMERKA = [['vitrazh','витраж'],['farfor','фарфор'],['skripka','скрипка'],['mozaika','мозаика'],['bronza','бронза'],['vyshivka','вышивка'],['izrazcy','изразцы'],['kamni','камни'],['mramor','мрамор'],['delakrua','Делакруа'],['atlas','атлас'],['gravyura','гравюра'],['vosk','воск'],['vaza','ваза'],['gobelen','гобелен'],['stal','сталь'],['fridrih','Фридрих'],['inicial','инициал'],['terner','Тёрнер'],['med','медь'],['vermeer','Вермеер'],['plakat','плакат'],['freska','фреска'],['kolonna','колонна']];
+</script>
+
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--W:min(45vw,68svh,900px);--cy:45svh;--u:min(1vw,1.6svh);--pad:6vw}
+html{background:#161312;-webkit-text-size-adjust:100%}
+body{overflow-x:clip;font:20px/1.5 'Old Standard TT',serif;color:#f1e4c8}
+main{overflow-x:clip}
+a{color:inherit}
+img{display:block}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+:focus-visible{outline:3px solid #2dbd90;outline-offset:6px;border-radius:2px}
+h1{position:absolute;margin:0;line-height:0}
+
+/* ============================================================
+   МИР. Граница режет букву так: .w закреплена на экране, но лежит внутри .room, а у .room есть clip-path.
+   Обрезка действует и на закреплённых детей, поэтому каждый мир показывает свою W только в своих границах.
+   На .world, .room и .rim нельзя ставить transform, filter, perspective, will-change, contain:
+   W перестанет держаться экрана.
+   ============================================================ */
+.world{position:relative;isolation:isolate;height:calc(var(--h)*1svh);margin-top:calc(-1*var(--lap,0px))}
+.rim,.room{position:absolute;inset:0;isolation:isolate}
+.room{overflow:clip}
+.sh{position:absolute;left:0;right:0;top:-40px;height:260px;filter:blur(14px);opacity:.55;pointer-events:none}   /* тень от края на предыдущий мир */
+.sh i{position:absolute;inset:0;background:#000}
+.w{position:fixed;left:50%;top:var(--cy);width:var(--W);aspect-ratio:1400/1256;translate:-50% -50%;z-index:5;pointer-events:none;display:none}
+.near .w{display:block}
+.w img{position:absolute;inset:0;width:100%;height:100%}
+.w .ten{left:-11.5%;top:-13%;width:128.6%;height:auto;aspect-ratio:900/828;max-width:none;opacity:var(--ten,.8)}
+/* вещи: место в долях мира, ширина в --u, движение ставит скрипт. Все лежат ниже W, поэтому букву никто не закрывает */
+.t{position:absolute;max-width:none;height:auto;z-index:2;filter:drop-shadow(0 calc(var(--u)*.8) calc(var(--u)*1.1) rgba(0,0,0,.42));transform:rotate(var(--r,0deg));pointer-events:none}
+.near .t{will-change:transform}
+.t.flat{filter:none}.t.svetlee{filter:brightness(1.45) drop-shadow(0 calc(var(--u)*.8) calc(var(--u)*1.1) rgba(0,0,0,.42))}.t.over{z-index:3}
+.fon{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.txt{position:absolute;z-index:4;left:var(--pad);top:66svh;width:min(24vw,400px);text-decoration:none;display:block}
+.txt h2{font-weight:400;line-height:1;margin-bottom:.28em}
+/* кнопки: в каждом мире своя вещь. Новой вспышке хватит общей рамки, пока ей не придумали свою */
+.go{display:inline-block;position:relative;margin-top:1.1em;padding:.8em 1.5em;border:1px solid;white-space:nowrap;transition:translate .25s,rotate .35s}
+a:hover .go,.go:hover{translate:0 -2px}a:active .go,.go:active{translate:0 1px}
+.soon .go{border:0;padding:.35em 0;opacity:.6}
+
+/* всё сразу */
+#mix .room{background:#4a4038 url(assets/vspyshki/fony/bumaga.webp);background-blend-mode:multiply}
+#mix .svet{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 60% 60% at 50% 42%,rgba(255,214,150,.3),transparent 70%),linear-gradient(rgba(12,8,6,.3),transparent 30%,rgba(12,8,6,.55) 95%)}
+.kart{border:calc(var(--u)*.5) solid #efe6d2}
+#mix h1{left:50%;translate:-50%;top:78svh;width:min(72vw,118svh);z-index:4;filter:drop-shadow(0 1vw 1.2vw rgba(0,0,0,.6))}
+#mix h1 img{width:100%;height:auto}
+.back{position:absolute;z-index:6;left:0;top:26px;padding:9px 20px 9px 18px;background:#fbfaf5;color:#1b1b1d;font:500 13px/1.3 'IBM Plex Mono',monospace;text-decoration:none;clip-path:polygon(0 0,97% 4%,100% 22%,98% 41%,100% 60%,97.5% 78%,99% 100%,0 97%)}
+.back:hover{background:#2dbd90}
+/* свет зажигается один раз при открытии, W видна с первого кадра */
+@property --o{syntax:'<percentage>';inherits:false;initial-value:0%}
+.dark{position:absolute;inset:0;z-index:4;background:#0b0705;pointer-events:none;-webkit-mask:radial-gradient(circle at 50% 45svh,transparent var(--o),#000 calc(var(--o) + 34%));mask:radial-gradient(circle at 50% 45svh,transparent var(--o),#000 calc(var(--o) + 34%))}
+.lit .dark{animation:svet 1.5s cubic-bezier(.3,0,.2,1) both}
+@keyframes svet{from{--o:0%}to{--o:125%}}
+
+/* классика */
+#kla .rim{background:#fbfaf5}
+#kla .room{background:#1d110a}
+#kla .fon{object-position:50% 30%;filter:brightness(1.3)}
+#kla .ten2{position:absolute;inset:0;z-index:1;background:linear-gradient(75deg,rgba(29,17,10,.94) 12%,rgba(29,17,10,.25) 55%,transparent)}
+#kla h2{font-family:'Viaoda Libre';font-size:min(6.4vw,92px);color:#f3d79c}
+
+#kla a .go{padding:.56em 1.35em .64em;font:400 25px/1 'Viaoda Libre',serif;color:#ffe9bd;text-shadow:0 1px 3px #3a0407;border:5px solid transparent;border-radius:5px;box-shadow:0 0 0 1px #4d2c07,0 12px 24px rgba(0,0,0,.55);   /* бархат в золотом шнуре, как W */
+  background:radial-gradient(90% 120% at 50% 40%,transparent 35%,rgba(48,0,5,.6)) padding-box,radial-gradient(closest-side,#a5151d 62%,rgba(165,21,29,0)) 50% 50%/96% 130% no-repeat padding-box,radial-gradient(circle at 50% 50%,#ffe7a8 0 1px,rgba(60,0,6,.55) 1.6px 2.4px,transparent 3px) 50% 50%/26px 15px padding-box,repeating-linear-gradient(30deg,rgba(40,0,4,.42) 0 1px,transparent 1px 13px) padding-box,repeating-linear-gradient(-30deg,rgba(40,0,4,.42) 0 1px,transparent 1px 13px) padding-box,linear-gradient(#b91a22,#8a0f17) padding-box,repeating-linear-gradient(115deg,#ffedb0 0 1.5px,#d19a35 1.5px 3.5px,#7d4c10 3.5px 5px) border-box}
+#kla a .go:after{content:"";position:absolute;inset:-5px;border-radius:5px;background:linear-gradient(105deg,transparent 42%,rgba(255,244,205,.55) 50%,transparent 58%) 130% 0/260% 100% no-repeat;transition:background-position .7s cubic-bezier(.4,0,.2,1)}   /* отблеск проходит при наведении */
+#kla a:hover .go:after{background-position:-40% 0}
+
+/* волна */
+#vol .rim{background:#f7f0dd}
+#vol .room{background:#e9dcc0}
+#vol .fon{top:-14%;height:150%;object-position:50% 0}
+
+/* ботаника */
+#bot .rim{background:#fff}
+#bot .room{background:#F4EFE5 url(assets/vspyshki/fony/bumaga.webp);background-blend-mode:multiply;color:#302D28;--ten:.42}
+#bot .txt{font:500 17px/1.5 Manrope,sans-serif;color:#4c443a}
+#bot h2{font-family:Prata,serif;font-size:min(5.4vw,78px);letter-spacing:-.03em;color:#302D28}
+#bot .t{filter:drop-shadow(0 calc(var(--u)*.4) calc(var(--u)*.6) rgba(80,60,30,.28))}
+
+#bot a .go{padding:1em 3.3em 1em 1.7em;font:400 18px/1 Prata,serif;color:#302D28;border:0;rotate:-1.3deg;background:#fffdf6;box-shadow:inset 0 0 0 5px #fffdf6,inset 0 0 0 6px #9a8462,0 1px 2px rgba(80,60,30,.4),0 9px 18px rgba(80,60,30,.22)}   /* этикетка из гербария, под неё заложен лист */
+#bot a .go:after{content:"";position:absolute;right:-13px;top:-19px;width:54px;height:78px;background:url(assets/vspyshki/veshchi/s/list-2.webp) center/contain no-repeat;filter:drop-shadow(0 3px 4px rgba(80,60,30,.35));transform-origin:10% 0;transition:rotate .6s cubic-bezier(.3,1.5,.5,1)}
+#bot a:hover .go{rotate:0deg}#bot a:hover .go:after{rotate:-14deg}
+
+/* цианотипия: отпечатки проявляются, пока листаешь */
+#cia .rim{background:#f1eee4}
+#cia .room{background:#123f7e url(assets/vspyshki/fony/cianotipiya.webp) center/cover;--ten:.55}
+#cia .t{filter:none}
+
+/* коллаж */
+#kol .rim{background:#fbfaf5}
+#kol .room{background:#1b1b1d;color:#f3efe6}
+#kol .txt{font:16px/1.55 'IBM Plex Mono',monospace;top:74svh}
+#kol h2{font:900 min(4.3vw,64px)/1 Unbounded,sans-serif;letter-spacing:-.03em}
+
+#kol a .go{padding:1.3em 2.1em 1.35em;font:900 14px/1 Unbounded,sans-serif;letter-spacing:-.02em;color:#070807;border:0;rotate:-2.2deg;margin-left:-8px;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45));background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 66' preserveAspectRatio='none'%3E%3Cpath fill='%23fbfaf5' d='M4.4 3.5L8.8 2.5L13.2 4.9L17.6 5.1L22.0 5.2L26.4 3.8L30.8 4.0L35.2 5.3L39.6 5.5L44.0 5.3L48.4 6.3L52.8 6.5L57.2 7.2L61.6 6.2L66.0 5.7L70.4 8.0L74.8 7.0L79.2 8.3L83.6 9.4L88.0 8.1L92.4 7.9L96.8 6.1L101.2 6.5L105.6 5.4L110.0 4.5L114.4 4.2L118.8 5.8L123.2 5.3L127.6 5.7L132.0 5.7L136.4 4.8L140.8 5.6L145.2 4.1L149.6 5.6L154.0 4.2L158.4 3.4L162.8 2.4L167.2 4.6L171.6 5.6L176.0 3.1L180.4 5.6L184.8 5.5L189.2 5.7L193.6 4.2L198.0 4.0L202.4 4.7L206.8 3.1L211.2 2.0L212.8 8.8L214.1 13.2L214.0 17.6L214.0 22.0L214.4 26.4L213.6 30.8L213.8 35.2L213.4 39.6L215.5 44.0L216.1 48.4L215.6 52.8L215.6 62.0L211.2 60.3L206.8 59.0L202.4 59.8L198.0 58.8L193.6 59.0L189.2 57.6L184.8 59.0L180.4 61.1L176.0 60.1L171.6 58.7L167.2 58.8L162.8 59.9L158.4 58.2L154.0 57.7L149.6 58.2L145.2 56.5L140.8 59.3L136.4 61.1L132.0 62.8L127.6 63.6L123.2 62.3L118.8 62.0L114.4 63.3L110.0 62.1L105.6 62.9L101.2 63.6L96.8 63.8L92.4 62.9L88.0 63.1L83.6 65.4L79.2 64.1L74.8 64.9L70.4 66.4L66.0 63.3L61.6 63.8L57.2 64.6L52.8 61.9L48.4 63.1L44.0 64.0L39.6 65.3L35.2 65.6L30.8 65.6L26.4 65.4L22.0 66.5L17.6 65.2L13.2 62.2L8.8 62.8L3.4 57.2L4.1 52.8L4.7 48.4L5.8 44.0L4.8 39.6L6.2 35.2L5.0 30.8L6.4 26.4L6.4 22.0L6.3 17.6L7.6 13.2Z'/%3E%3Cpath fill='%232EC796' d='M8.6 7.7L12.6 6.3L13.7 8.2L18.0 7.7L22.6 9.4L26.9 6.9L31.4 7.9L35.6 7.8L40.0 7.9L44.4 7.8L49.0 10.6L53.2 9.1L57.9 11.8L62.1 9.4L66.6 9.4L70.9 11.1L75.4 10.8L79.6 10.8L84.1 9.9L88.7 12.8L92.8 10.6L97.4 10.0L101.7 9.6L106.0 8.4L109.7 6.7L114.1 6.5L118.1 10.5L122.5 9.7L127.0 10.0L131.4 10.0L135.7 9.4L140.4 8.2L144.6 7.8L149.1 9.1L153.4 7.9L157.7 8.0L162.2 6.6L166.5 9.3L171.2 8.1L175.4 7.0L179.8 9.6L184.2 9.6L188.6 9.5L192.9 8.5L197.6 7.0L201.7 9.4L206.3 6.3L207.4 5.7L208.3 13.3L210.0 13.8L211.0 18.1L211.2 22.4L211.3 26.9L209.8 31.4L209.0 34.5L208.9 38.9L212.3 43.5L212.9 47.9L211.3 52.2L212.7 59.0L207.9 57.0L206.5 56.7L202.0 57.1L197.5 55.2L193.0 55.0L188.6 53.8L184.3 55.9L179.7 56.4L175.4 56.3L171.2 56.1L166.8 56.5L162.1 55.2L157.7 53.4L153.3 53.1L149.0 54.4L144.7 56.0L140.4 56.9L136.0 58.2L131.6 60.0L126.9 59.0L122.5 57.8L118.2 57.8L114.0 60.8L110.4 59.3L106.0 60.0L101.9 58.9L97.2 61.2L93.0 58.6L88.6 59.1L84.1 61.7L79.9 59.4L75.2 62.0L70.9 62.8L66.4 60.7L62.0 61.3L57.5 62.3L53.3 58.9L48.8 60.6L44.4 61.6L40.3 60.5L35.6 62.6L31.5 61.1L27.0 61.4L22.6 62.4L18.2 61.3L13.9 57.5L13.3 58.3L7.5 53.1L7.7 52.3L8.7 47.8L9.9 43.4L8.4 39.1L9.7 34.7L7.6 31.2L10.8 27.1L9.8 22.5L8.7 18.0L10.3 13.6Z'/%3E%3C/svg%3E") 0 0/100% 100%}   /* рваная полоска */
+#kol a:hover .go{rotate:1deg}
+
+/* плёнка: кадры меняются от прокрутки, лошадь скачет */
+#kin .rim{background:#efe6d2}#kin .room{background:#0c0b0a;--ten:.9}
+.lenta{position:absolute;left:-12vw;width:124vw;height:calc(var(--fh) + var(--ph)*2);--fh:calc(var(--u)*20.5);--ph:calc(var(--u)*3);background:#171310;box-shadow:0 0 0 1px #2c241c,0 2vw 3vw rgba(0,0,0,.6);z-index:1}
+.lenta .hod{position:absolute;left:0;top:0;height:100%;display:flex;gap:calc(var(--u)*.7);padding:var(--ph) 0;will-change:transform}
+.lenta .hod:before,.lenta .hod:after{content:"";position:absolute;left:0;right:0;height:var(--ph);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 46'%3E%3Crect x='12' y='9' width='22' height='28' rx='6' fill='%23efe6d2'/%3E%3C/svg%3E") 0 50%/var(--ph) 100%}
+.lenta .hod:before{top:0}.lenta .hod:after{bottom:0}
+.kadr{flex:none;height:var(--fh);aspect-ratio:589/450;background:url(assets/vspyshki/fony/loshad-kadry.webp) 0 0/300% 400%;filter:sepia(.3) brightness(.95)}
+/* билет: слева отрывной корешок, по линии отрыва два выреза */
+.bilet{position:absolute;z-index:4;right:var(--pad);bottom:calc(var(--next) + 4svh);padding:21px 28px 21px 84px;background:linear-gradient(90deg,#c0281f 58px,#efe6d2 0);color:#171310;font:500 14px/1.3 'IBM Plex Mono',monospace;transition:translate .25s;
+  --m:radial-gradient(circle 7px at 58px 0,#0000 96%,#000) 0 0/100% 51% no-repeat,radial-gradient(circle 7px at 58px 100%,#0000 96%,#000) 0 100%/100% 51% no-repeat;-webkit-mask:var(--m);mask:var(--m)}
+.bilet:before{content:"";position:absolute;left:23px;top:50%;translate:0 -50%;border-left:15px solid #efe6d2;border-block:9px solid transparent;transition:translate .25s}
+.bilet:after{content:"";position:absolute;inset:6px 6px 6px 57px;border:1px solid #17131055;border-left:2px dashed #171310aa}
+.bilet:hover{translate:0 -2px}.bilet:hover:before{translate:3px -50%}.bilet:active{translate:0 1px}
+
+/* я везде вижу W */
+#vez .rim{background:url(assets/vspyshki/fony/s/izrazcy.webp) center top/520px}
+#vez .room{background:radial-gradient(120vw 90svh at 50% 40svh,#1c2a6b,#0a0f2c 75%);color:#ede8d6}
+#vez .txt{top:21svh;width:min(23vw,380px)}
+#vez h2{font-family:'Viaoda Libre';font-size:min(5vw,72px)}
+#vez .go{display:inline-flex;align-items:center;gap:.8em;max-width:100%;padding:.75em 1.35em .75em 1.05em;font:italic 17px/1.2 'Old Standard TT',serif;white-space:normal;border:1px solid rgba(243,215,156,.6);border-radius:30px;background:rgba(8,12,38,.55);box-shadow:inset 0 0 18px rgba(120,140,255,.18)}   /* созвездие W: при наведении звёзды соединяются */
+#vez .go svg{width:42px;height:30px;overflow:visible;flex:none}#vez .go path{fill:none;stroke:#f3d79c;stroke-width:1.2;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .8s cubic-bezier(.5,0,.2,1)}
+#vez .go circle{fill:#fff6dc;filter:drop-shadow(0 0 3px #ffe9b0)}#vez .go:hover path,#vez .go:focus-visible path{stroke-dashoffset:0}
+@media (hover:none){#vez .go path{stroke-dashoffset:0}}
+@media (max-width:480px){#vez .go{font-size:17px;gap:.65em;padding-inline:.9em 1.2em}#vez .go svg{width:36px;height:26px}}
+@media (max-width:1400px) and (min-aspect-ratio:4/5){#vez .go{width:min-content;font-size:16px;gap:.6em;padding:.5em 1em .5em .8em;text-align:left}#vez .go svg{width:34px;height:24px}}
+.post{position:absolute;z-index:2;margin:0;width:calc(var(--w)*var(--u))}
+.post img{width:100%;height:auto;aspect-ratio:4/5;box-shadow:0 1vw 2.4vw rgba(0,0,0,.55)}
+.post figcaption{margin-top:.55em;font:italic 21px/1.3 'Old Standard TT',serif}
+.post small{display:block;font:11px/1.4 'Old Standard TT',serif;opacity:.65;margin-top:.2em}
+
+/* Ван Гог */
+#vg .rim{background:url(assets/vspyshki/fony/s/van-gog-pole.webp) 30% 62%/170%;filter:none}
+#vg .room{background:#8a9a5a}
+#vg .fon{object-position:50% 58%;inset:-2%;width:104%;height:104%}
+
+/* следующая */
+#sle .rim{background:#d9d2c4}
+#sle .room{background:#b9b0a1 url(assets/vspyshki/fony/bumaga.webp);background-blend-mode:multiply;color:#2a2520;--ten:.6}
+#sle h2{font-family:'Viaoda Libre';font-size:min(5vw,72px)}
+#sle .txt{top:62svh}
+#sle .go{display:inline-flex;align-items:center;gap:.75em;padding:.5em 1.35em .5em .5em;border:0;border-radius:7px;color:#2a2520;text-shadow:0 1px 0 rgba(255,250,238,.7);background:linear-gradient(#ddd4c4,#bdb3a1);box-shadow:inset 0 1px 0 #fbf5e8,inset 0 -4px 0 #978c79,0 1px 1px rgba(0,0,0,.35),0 10px 18px rgba(40,30,20,.3)}   /* каменная плита; в лунке образец следующего материала */
+#sle .go:active{translate:0 2px;box-shadow:inset 0 1px 0 #fbf5e8,inset 0 -1px 0 #978c79,0 1px 1px rgba(0,0,0,.35)}
+#sle .obr{width:42px;height:42px;margin-bottom:3px;border-radius:50%;background:#8d8371 21% 39%/1000% no-repeat;box-shadow:inset 0 3px 6px rgba(0,0,0,.65),0 1px 0 #fbf5e8;transition:background-image .4s}
+#sle .mat{margin-top:.6em;font-style:italic;min-height:1.5em}
+#sle .home{left:auto;top:auto;right:var(--pad);bottom:7svh;font-size:14px;padding:12px 22px;filter:none}
+.w .novaya{clip-path:inset(100% 0 0 0);transition:clip-path .7s cubic-bezier(.5,0,.2,1)}
+.w .novaya.na{clip-path:inset(-20% 0 0 0)}
+
+/* ролик */
+/* переход внутрь: мир раскрывается рваной щелью из-за W, сама буква не двигается */
+dialog{border:0;padding:0;margin:auto;background:none;color:#efe6d2;max-width:94vw;max-height:94svh;overflow:visible}
+dialog::backdrop{background:rgba(8,6,5,.9)}
+dialog video{display:block;max-width:94vw;max-height:78svh;background:#000}
+dialog p{font:13px/1.45 'Old Standard TT',serif;opacity:.8;margin-top:12px;max-width:60ch}
+dialog button{margin-top:10px;padding:8px 0;font:500 14px/1 'IBM Plex Mono',monospace;text-decoration:underline;text-underline-offset:.3em}
+
+/* ---------- телефон и планшет вертикально: собраны отдельно, а не ужаты ---------- */
+@media (max-width:760px),(max-aspect-ratio:4/5){
+  :root{--W:min(88vw,50svh);--cy:36svh;--u:min(1vw,.62svh);--pad:6vw}
+  body{font-size:18px}
+  .t{filter:drop-shadow(0 6px 8px rgba(0,0,0,.4))}
+  .txt,#kol .txt,#sle .txt{left:6vw;width:88vw;top:66svh}
+  #kla h2,#vez h2,#sle h2{font-size:52px}#bot h2{font-size:46px}#kol h2{font-size:40px}
+  #kla .txt{width:66vw}
+  #vez .txt{top:66svh;width:88vw}#vez h2{font-size:46px}
+  #mix h1{width:92vw;top:79svh}
+  .kart{border-width:1.4vw}
+  .back{top:14px;font-size:12px}#sle .home{font-size:13px}
+  .dark{-webkit-mask-image:radial-gradient(circle at 50% 36svh,transparent var(--o),#000 calc(var(--o) + 34%));mask-image:radial-gradient(circle at 50% 36svh,transparent var(--o),#000 calc(var(--o) + 34%))}
+  .lenta{--fh:44vw;--ph:6vw}.kadr{background-image:url(assets/vspyshki/fony/s/loshad-kadry.webp)}
+  .bilet{right:auto;left:6vw}
+  .post figcaption{font-size:18px}
+  #sle .home{right:auto;left:6vw;bottom:3svh}
+  #sle{min-height:640px}#sle .txt{top:58svh}#sle h2{font-size:42px}#sle .go{margin-top:.8em}#sle .mat{margin-top:.35em}
+}
+/* телефон боком */
+@media (max-height:520px) and (min-aspect-ratio:4/5){
+  body{font-size:14px}.txt{width:25vw}#kla h2,#bot h2,#vez h2,#sle h2{font-size:32px}#kol h2{font-size:25px}
+  #bot .txt,#kol .txt{font-size:12px}.txt,#kol .txt{top:56svh}#vez .txt{top:24svh}.post figcaption{font-size:13px}.bilet{font-size:12px;padding:15px 20px 15px 76px}
+  .go{margin-top:.7em}#vez h2{font-size:25px}#vez .go{font-size:14px}#vez .txt{width:26vw}#sle{min-height:0}#sle .txt{top:36svh;width:27vw}#sle .go{padding:.35em 1em .5em .4em}#sle .obr{width:32px;height:32px}
+}
+/* самые низкие телефоны: у «Следующей» текст встаёт от нижнего края, чтобы не зайти под W */
+@media (max-width:760px) and (min-height:521px) and (max-height:640px){#sle{min-height:0}#sle .txt{top:auto;bottom:calc(3svh + 50px);font-size:15px}#sle h2{font-size:34px}#sle .go{margin-top:.6em;padding-block:.35em .45em}#sle .obr{width:36px;height:36px}}
+@media (max-width:350px){#vez h2{font-size:39px}#vez .go{font-size:15px}}
+@media (prefers-reduced-motion:reduce){.dark{display:none}.w .novaya,.go,.go:after,.go path,.obr,.bilet,.bilet:before{transition:none!important}}
+</style>
+</head>
+<body>
+<script src="assets/vspyshki/perehod.js?v=bf6b8166"></script>
+<main id="m"><h1>Вспышки</h1></main>
+<dialog id="film" aria-label="Ролик"><video controls playsinline preload="none"></video><p></p><button type="button"></button></dialog>
+<noscript><p style="padding:40px">Классика, ботаника, коллаж. <a href="index.html">WwolDEM</a></p></noscript>
+
+<script>
+(() => {
+const A = 'assets/vspyshki/', $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches, mq = matchMedia('(max-width:760px),(max-aspect-ratio:4/5)');
+
+/* ============================================================
+   МИРЫ. Чтобы добавить вспышку: одна запись здесь, её фразы в TEXT, её цвета и шрифт в <style> (#id) и файл страницы.
+     id, w     имя и буква из assets/vspyshki/w
+     h         высота в экранах, сотых: [компьютер, телефон]
+     edge, rim каким краем приходит (torn, wave, brush, perf, tile, mazok) и толщина каймы: [компьютер, телефон]
+     page      страница внутри; ready: true, когда файл готов; bg её фон, kray чем закрывается экран при переходе:
+                'svecha' свет гаснет к букве, 'akvarel' мокрая краска, 'bumaga' рваные листы (assets/vspyshki/perehod.js)
+     html      то, что под вещами и над ними: фон, текст
+     things    вещи: [картинка, слева %, сверху svh, ширина, поворот, {p, x, r, c, fade}]
+                 p  едет быстрее (+) или медленнее (−) страницы     x  уходит вбок     r  докручивается     fade  проявляется
+     guests    гости: лежат поперёк края, видны в обоих мирах. 'grusha|cian-grusha' значит: до края одна картинка, после другая
+   ============================================================ */
+const txt = (id, page, ready) => { const t = TEXT[id], in_ = `<h2>${t.h}</h2>${t.p}<br><span class="go">${ready ? t.a : TEXT.soon}</span>`; return ready ? `<a class="txt" href="${page}">${in_}</a>` : `<div class="txt soon" tabindex="0">${in_}</div>`; };
+const fon = n => `<img class="fon" data-f="fony/${n}" data-px="100vw" alt="">`;
+const lenta = (top, rot, dir) => `<div class="lenta" style="top:${top}svh;rotate:${rot}deg" data-dir="${dir}"><div class="hod">${Array.from({ length: 12 }, (_, i) => `<i class="kadr" data-k="${(i * 5) % 12}"></i>`).join('')}</div></div>`;
+const post = (i, l, t, w, r, p) => `<figure class="post" data-m='{"p":${p},"rot":${r}}' style="left:${l}%;top:${t}svh;--w:${w}"><img data-f="posty/${i}" data-w="${w}" alt="">` + `<figcaption>${TEXT.posty[i - 1]}${i === 3 ? `<small lang="en">${TEXT.reka}</small>` : ''}</figcaption></figure>`;
+
+const worlds = ph => [
+  { id: 'mix', w: 'vse-vmeste', h: [118, 112],
+    html: `<div class="svet"></div><a class="back" href="index.html">${TEXT.back}</a><h1><img data-f="slovo/vspyshki" data-px="72vw" alt="Вспышки"></h1><div class="dark"></div>`,
+    things: ph ? [
+      ['fony/piranezi', -8, -2, 44, -5, { c: 'kart' }], ['fony/vitrazh-2', 62, -3, 46, 5, { c: 'kart' }], ['bumaga-myatnaya', 22, 2, 58, 88], ['fony/van-gog-pole', 68, 38, 46, -6, { c: 'kart' }],
+      ['volna-bolshaya', -26, 34, 72, 4, { x: 3 }], ['bust', -8, 8, 42, 3], ['ugolino', 68, 16, 36, -3], ['bumaga-krasnaya', 52, 56, 54, -10], ['venok', 26, 7, 48, 0, { p: .04 }],
+      ['lodka-delakrua', 42, 58, 66, 3, { x: -4 }], ['lastochka', 52, 2, 34, 4, { p: -.08, c: 'over' }], ['ruka-mramor', -22, 59, 66, 8, { p: -.05, c: 'over' }], ['grusha', 30, 63, 24, 10, { p: -.05, r: 8, c: 'over' }]
+    ] : [
+      ['fony/piranezi', -3, 3, 19, -6, { c: 'kart' }], ['fony/vitrazh-2', 14, -6, 17, 4, { c: 'kart' }], ['bumaga-myatnaya', 34, -12, 24, 86], ['fony/vyshivka', 62, -5, 21, 4, { c: 'kart' }], ['fony/van-gog-pole', 83, 3, 20, -4, { c: 'kart' }], ['fony/izrazcy', -6, 62, 19, 6, { c: 'kart' }], ['fony/vitrazh-1', 87, 68, 18, -5, { c: 'kart' }],
+      ['volna-bolshaya', -1, 27, 32, 4, { p: .03, x: 3 }], ['bumaga-relief', 23, 49, 18, 5], ['bumaga-krasnaya', 63.5, 45, 19, -8], ['ugolino', 78, 5, 17.5, -2, { p: .03 }], ['bust', 7, 1.5, 16.5, 3, { p: .03 }],
+      ['lodka-delakrua', 70, 45, 29, 4, { p: -.02, x: -3 }], ['venok', 40, -4, 20, 0, { p: .05 }], ['lastochka', 17, 4, 17, 3, { p: -.08, c: 'over' }], ['mak', 72.5, -5, 6.5, 14, { p: -.06, r: 5, c: 'over' }],
+      ['ruka-mramor', -1, 36, 28.5, 7, { p: -.05, x: -2, c: 'over' }], ['grusha', 19.5, 51, 9.5, 5, { p: -.05, r: 10, c: 'over' }], ['ruka-mashina', 72.5, 19, 28.5, 6, { p: -.07, x: 2, c: 'over' }]
+    ] },
+
+  { id: 'kla', w: 'barhat', h: [122, 114], edge: 'torn', rim: [16, 11], page: 'klassika.html', ready: true, kray: 'svecha', bg: '#1d110a',
+    html: fon('shtorm-delakrua') + '<div class="ten2"></div>',
+    things: ph ? [['ugolino', 58, 60, 52, 0, { p: .03 }], ['voda-delakrua', -20, 100, 150, 0, { c: 'flat', x: 6 }]]
+      : [['ugolino', 73, 25, 29, 0, { p: .05 }], ['voda-delakrua', -8, 98, 118, 0, { c: 'flat over', x: 5 }]],
+    guests: ph ? [['lodka-delakrua', -14, -9, 62, 4, { x: 7, r: -7, c: 'svetlee' }]] : [['lodka-delakrua', -2, -12, 29, 3, { x: 4, r: -7, c: 'svetlee' }]] },
+
+  { id: 'vol', w: 'volna', h: [92, 78], edge: 'wave', rim: [11, 7],
+    html: fon('hokusai-nebo'),
+    things: ph ? [['volna-srednyaya', -8, 13, 134, 0, { c: 'flat', x: 4 }], ['volna-bolshaya', -34, 10, 104, 0, { c: 'flat', x: -10, p: .04 }], ['volna-nizhnyaya', -14, 44, 220, 0, { c: 'flat over', x: 8, p: -.04 }]]
+      : [['volna-srednyaya', 33, 4, 74, 0, { c: 'flat', x: 6 }], ['volna-bolshaya', -8, 5, 52, 0, { c: 'flat', x: -8, p: .05 }], ['lodki', 60, 42, 31, -4, { c: 'flat', p: -.03, x: -6, r: 5 }], ['volna-nizhnyaya', -8, 55, 122, 0, { c: 'flat over', x: 6, p: -.05 }]],
+    guests: ph ? [['skripka', 74, -13, 15, 64, { r: 14, x: 5 }]] : [['skripka', 81, -20, 9, 62, { r: 14, x: 2 }]] },
+
+  { id: 'bot', w: 'grusha', h: [122, 114], edge: 'torn', rim: [18, 12], page: 'botanika.html', ready: true, kray: 'akvarel', bg: '#F4EFE5 url(assets/vspyshki/botanika/bumaga.webp) 0 0/640px',
+    things: ph ? [['oliva', -14, 52, 58, -14, { x: -3 }], ['shishka', 72, 50, 28, 10, { r: 14 }], ['mak', 82, 5, 17, 8, { r: 5 }], ['list-2', 60, 88, 20, 20, { p: -.08, r: 30 }]]
+      : [['mak', 89, 4, 8.5, 6, { p: -.03, r: 6 }], ['oliva', -4, 40, 31, -16, { p: .03, x: -2, r: 4 }], ['shishka', 86, 49, 9, 12, { p: -.05, r: 24 }], ['list-1', 74, 24, 9, -10, { p: -.1, r: 26 }], ['list-2', 46, 86, 6, 30, { p: -.1, r: -34 }]],
+    guests: ph ? [['lastochka', 2, -7, 36, -6, { p: -.03 }]] : [['lastochka', 6, -14, 21, -6, { p: -.03 }]] },
+
+  { id: 'cia', w: 'cianotipiya', h: [94, 76], edge: 'brush', rim: [16, 10],
+    things: ph ? [['cian-ukrop', -12, 6, 86, 0, { fade: 1 }], ['cian-lastochka', 62, 44, 40, 0, { fade: 1 }]]
+      : [['cian-ukrop', -3, 8, 38, 0, { p: .03, fade: 1 }], ['cian-grusha', 78, 50, 18, 4, { p: -.03, r: 8, fade: 1 }]],
+    // оранжерея и ветка начинаются красками, а под кистью становятся отпечатком
+    guests: ph ? [['oranzhereya|cian-oranzhereya', 40, -17, 62, 0, { c: 'flat', p: .06 }]]
+      : [['oranzhereya|cian-oranzhereya', 72.5, -27, 27, 0, { c: 'flat', p: .1 }], ['mak|cian-mak', 22, -25, 7.5, -10, { c: 'flat', p: .06, r: 5 }]] },
+
+  { id: 'kol', w: 'kollazh', h: [120, 116], edge: 'torn', rim: [18, 12], page: 'kollazh.html', ready: true, kray: 'bumaga', bg: '#070807',
+    things: ph ? [['bumaga-myatnaya', 44, 0, 74, 6, { x: 5 }], ['bust', 54, 6, 52, 0, { p: .03 }], ['bumaga-krasnaya', -20, 22, 60, -12, { x: -6 }], ['bumaga-relief', -24, 34, 76, -4, { x: 4 }], ['ruka-mashina', 48, 94, 64, -4, { x: 8 }]]
+      : [['bumaga-myatnaya', 70, 14, 34, 7, { x: 3 }], ['bumaga-krasnaya', 88, 78, 20, 12, { x: 6 }], ['bust', 73, 34, 25, -2, { p: .04 }], ['bumaga-relief', -3, 30, 30, -6, { x: -4 }]],
+    guests: ph ? [['ruka-mramor', -26, -9, 70, 8, { x: -7 }]] : [['ruka-mramor', -4, -9, 31, 7, { x: -4 }], ['ruka-mashina', 73.5, -12, 29, 3, { x: 4 }]] },
+
+  { id: 'kin', w: 'kinoplenka', h: [100, 78], edge: 'perf', rim: [5, 4],
+    html: lenta(ph ? 9 : 10, -3, -1) + lenta(ph ? 43 : 53, 2, 1) + `<button class="bilet" type="button" data-film="vspyshki-film">${TEXT.film}</button>` },
+
+  { id: 'vez', w: 'lazurit', h: [220, 240], edge: 'tile', rim: [92, 42],
+    html: `<div class="txt"><h2>${TEXT.vez.h}</h2>${TEXT.vez.p}<br><button class="go" type="button" data-film="ya-vezde-vizhu-w"><svg viewBox="0 0 42 30" aria-hidden="true"><path pathLength="100" d="M3 4 12 26 21 9 30 26 39 4"/><circle cx="3" cy="4" r="2.2"/><circle cx="12" cy="26" r="1.7"/><circle cx="21" cy="9" r="2.5"/><circle cx="30" cy="26" r="1.7"/><circle cx="39" cy="4" r="2"/></svg>${TEXT.vez.a}</button></div>` +
+      (ph ? [[1, 6, 98, 41, -2, 0], [2, 53, 106, 41, 2, -.04], [3, 6, 138, 41, 1, 0], [4, 53, 145, 41, -2, -.04], [5, 6, 180, 41, 2, 0], [6, 53, 185, 41, -1, -.04]]
+        : [[1, 74, 22, 21, 2, .03], [2, 4, 66, 19, -3, -.02], [3, 77, 74, 18, -2, -.05], [4, 7, 114, 18, 2, .02], [5, 74, 124, 21, 2, .02], [6, 3.5, 160, 21, -2, -.02]]).map(a => post(...a)).join(''),
+    guests: ph ? [['venok', 50, -10, 56, 10, { r: 8 }]] : [['venok', 2, -13, 22, -8, { r: 10, p: .03 }]] },
+
+  { id: 'vg', w: 'van-gog', h: [88, 74], edge: 'mazok', rim: [22, 14],
+    html: fon('van-gog-pole'),
+    guests: ph ? [['oliva', -16, -6, 62, 12, { x: 5 }]] : [['oliva', 71, -10, 31, -12, { x: -3, r: 6 }]] },
+
+  { id: 'sle', w: 'kamen', h: [100, 100], edge: 'torn', rim: [16, 11],
+    html: `<div class="txt"><h2>${TEXT.sle.h}</h2>${TEXT.sle.p}<br><button class="go" type="button" id="prim"><i class="obr"></i>${TEXT.sle.a}</button><p class="mat" aria-live="polite"></p></div><a class="back home" href="index.html">${TEXT.sle.back}</a>`,
+    guests: ph ? [['mak', 78, -13, 17, -8, { r: 6 }]] : [['mak', 82, -24, 9, -8, { r: 7 }], ['list-1', 90, 2, 7, 20, { r: 18, p: -.05 }]] },
+];
+
+/* ---------- сборка ---------- */
+let ph, L, secs, movers, seed = 5;
+const R = () => (seed = seed * 16807 % 2147483647) / 2147483647, SMALL = { w: 760, veshchi: 640, fony: 800, posty: 600, slovo: 1170 };
+const unit = () => ph ? Math.min(innerWidth / 100, innerHeight * .0062) : Math.min(innerWidth / 100, innerHeight * .016);
+// какая копия нужна: полная или малая
+const src = (f, px) => { const d = f.split('/')[0]; return A + (px * Math.min(devicePixelRatio, 2) > SMALL[d] * 1.35 ? f : f.replace('/', '/s/')) + '.webp'; };
+const W = n => `<div class="w"><img class="ten" data-f="w/ten" data-px="1" alt=""><img class="buk" data-f="w/${n}" data-px="W" alt=""></div>`;
+function thing([n, l, t, w, r = 0, o = {}], base = '') {
+  const f = n.includes('/') ? n : 'veshchi/' + n, side = l + w / 2 > 50 && !ph ? `right:${(100 - l - w).toFixed(2)}%` : `left:${l}%`;   // правые вещи держатся правого края
+  return `<img class="t ${o.c || ''}" data-f="${f}" data-w="${w}" data-m='${JSON.stringify({ ...o, rot: r })}' alt="" style="${side};top:${base ? `calc(${base} + ${t}svh)` : t + 'svh'};width:calc(${w}*var(--u));--r:${r}deg">`;
+}
+function build() {
+  ph = mq.matches; const k = ph ? 1 : 0; L = worlds(ph);
+  $('#m').innerHTML = L.map((x, i) => {
+    const nx = L[i + 1], g = (list, j, base, own) => (list || []).map(a => thing([a[0].split('|')[j] || a[0], ...a.slice(1)], base).replace('class="t ', 'class="t over ').replace('data-m=', `data-o="${own}" data-m=`)).join('');
+    const mine = g(x.guests, 1, '', i), next = nx ? g(nx.guests, 0, `${x.h[k]}svh - var(--next)`, i + 1) : '';
+    return `<section class="world" id="${x.id}" style="--h:${x.h[k]}">${x.edge ? `<div class="sh"><i></i></div><div class="rim">${mine}${W(x.w)}</div>` : ''}<div class="room">${x.html || ''}${x.page ? txt(x.id, x.page, x.ready) : ''}${(x.things || []).map(a => thing(a)).join('')}${mine}${next}${W(x.w)}</div></section>`;
+  }).join('');
+  secs = $$('.world'); cut(); measure(); watch();
+  movers = secs.map((s, i) => $$('[data-m]', s).map(el => { const m = JSON.parse(el.dataset.m); return { el, m, o: +(el.dataset.o ?? i) }; }));
+  frame(true);
+}
+
+/* ---------- край мира: высоты линии по ширине экрана. У каждого мира край своей природы ---------- */
+function edge(kind, w) {
+  const p = [], noise = (n, k) => { const c = Array.from({ length: Math.ceil(n / k) + 2 }, R); return i => { const u = i / k, f = u % 1, h = f * f * (3 - 2 * f); return c[u | 0] * (1 - h) + c[(u | 0) + 1] * h - .5; }; };
+  // бумага рвётся крупной ленивой линией, мелкие волокна дрожат поверх, кайма то шире, то уже
+  if (kind == 'torn') { const n = Math.round(w / 4), a = noise(n, 46), b = noise(n, 13), c = noise(n, 4), d = noise(n, 9); for (let i = 0; i <= n; i++) p.push([i / n * w, 34 + a(i) * 40 + b(i) * 13 + c(i) * 5 + (R() - .5) * 2.4, 1 + d(i) * 1.2]); }
+  // гребни с пеной: большая дуга и мелкие завитки по ней
+  if (kind == 'wave') { const l = Math.max(190, w / 6), n = Math.round(w / 3); for (let i = 0; i <= n; i++) { const x = i / n * w, u = x / l % 1, k = Math.floor(x / l); p.push([x, 66 - 46 * Math.pow(Math.sin(Math.PI * Math.pow(u, 1.5)), .8) * (.7 + .3 * Math.abs(Math.sin(k * 2.3 + 1))) - 6 * Math.abs(Math.sin(x * .19 + k)), 1 + .5 * Math.sin(x * .05)]); } }
+  // широкая кисть с раствором: сухие полосы разной длины
+  if (kind == 'brush') { let x = 0, b = 34; while (x < w) { const d = 1.5 + R() * R() * 13; b += (R() - .5) * 13 + (36 - b) * .12; const y = b + (R() < .12 ? -R() * 26 : 0); p.push([x, y + R() * 3, 1], [x + d * .8, y - R() * 3, 1]); x += d; } p.push([w, 34, 1]); }
+  // плёнка оборвана по перфорации
+  if (kind == 'perf') { const s = ph ? 24 : 40, a = s * .5, h = s * .52; for (let x = -s * .2; x < w + s; x += s) p.push([x, 14, 1], [x + s - a - 3, 14, 1], [x + s - a, 17, 1], [x + s - a, 14 + h - 3, 1], [x + s - a + 3, 14 + h, 1], [x + s - 3, 14 + h, 1], [x + s, 11 + h, 1], [x + s, 17, 1]); }
+  // ряд изразцов с фестонами
+  if (kind == 'tile') { const c = ph ? 44 : 64, n = Math.ceil(w / c); for (let i = 0; i < n; i++) for (let k = 0; k <= 12; k++) { const u = k / 12; p.push([(i + u) * c, 40 - 30 * Math.pow(Math.sin(Math.PI * u), .55) * (.7 + .3 * Math.sin(Math.PI * u)), 1]); } }
+  // густые короткие мазки
+  if (kind == 'mazok') { let x = -20, b = 40; while (x < w + 20) { const s = (ph ? 14 : 22) + R() * (ph ? 22 : 44), h = 8 + R() * 22; b += (R() - .5) * 20 + (42 - b) * .25; for (let k = 0; k <= 8; k++) { const a = Math.PI * k / 8; p.push([x + s * (1 - Math.cos(a)) / 2 + h * .35 * Math.sin(a), b - h * Math.pow(Math.sin(a), .6), .5 + R() * .9]); } x += s * .86; } }
+  return p;
+}
+function cut() {
+  const w = document.documentElement.clientWidth, k = ph ? 1 : 0;
+  L.forEach((x, i) => { if (!x.edge) return;
+    const s = secs[i], rim = x.rim[k]; seed = x.id.charCodeAt(0) * 31 + x.id.charCodeAt(1); const p = edge(x.edge, w);
+    const poly = (d, wide) => `polygon(${p.map(([X, Y, q]) => `${(X / w * 100).toFixed(2)}% ${(Y + d * (wide ? q : 1)).toFixed(1)}px`).join()},100% 100%,0 100%)`;
+    $('.rim', s).style.clipPath = poly(0); $('.room', s).style.clipPath = poly(rim, 1); $('.sh i', s).style.clipPath = poly(32);
+    const lap = rim * 1.6 + 78 + 'px'; s.style.setProperty('--lap', lap); secs[i - 1].style.setProperty('--next', lap); });
+}
+
+/* ---------- картинки грузятся, когда мир близко; далёкие W спрятаны ---------- */
+function load(s) {
+  if (s._on) return; s._on = 1; const u = unit(), bw = parseFloat(getComputedStyle($('.w', s) || document.body).width) || innerWidth * .45;
+  $$('[data-f]', s).forEach(el => { const px = el.dataset.w ? el.dataset.w * u : el.dataset.px == 'W' ? Math.max(bw, 340) : parseFloat(el.dataset.px) / 100 * innerWidth; el.decoding = el.closest('.w') ? 'sync' : 'async'; el.src = src(el.dataset.f, px); });
+}
+// буква главная: все W догружаются сразу после первого экрана, чтобы на границе её никогда не ждали
+function letters() { const bw = Math.max(parseFloat(getComputedStyle($('.near .w')).width), 340); [...new Set(L.map(x => 'w/' + x.w))].forEach(f => { const i = new Image(); i.src = src(f, bw); i.decode?.().catch(() => {}); keep.push(i); }); L.filter(x => x.ready).forEach(x => { const l = document.createElement('link'); l.rel = 'prefetch'; l.href = x.page; document.head.append(l); }); }
+const keep = [];
+let io1, io2;
+function watch() {
+  io1?.disconnect(); io2?.disconnect();
+  io1 = new IntersectionObserver(E => E.forEach(e => e.isIntersecting && load(e.target)), { rootMargin: '160% 0px' });
+  io2 = new IntersectionObserver(E => E.forEach(e => { e.target.classList.toggle('near', e.isIntersecting); go(); }), { rootMargin: '50% 0px' });
+  secs[0].classList.add('near'); load(secs[0]); secs.forEach(s => io2.observe(s));
+  const rest = () => { if (rest.on) return; rest.on = 1; letters(); secs.forEach(s => io1.observe(s)); };   // остальное после первого экрана или как только начали листать
+  Promise.all($$('[src]', secs[0]).map(i => i.decode().catch(() => 0))).then(rest); addEventListener('scroll', rest, { once: true, passive: true }); setTimeout(rest, 4000);
+}
+
+/* ---------- движение: буква чуть качается, вещи едут каждая по-своему, лошадь скачет ---------- */
+let tops = [], vh = innerHeight, y = scrollY, v = 0, a = 0, on = 0;
+function measure() { vh = innerHeight; tops = secs.map(s => s.getBoundingClientRect().top + scrollY); }
+function frame(force) {
+  const d = scrollY - y; y = scrollY;
+  if (!calm) { v += -a * .09 - v * .16 + Math.max(-40, Math.min(40, d)) * .006; a += v; }
+  const u = unit();
+  secs.forEach((s, i) => {
+    if (!s.classList.contains('near') && !force) return;
+    if (!calm) $$('.w', s).forEach(w => w.style.rotate = a.toFixed(3) + 'deg');
+    for (const { el, m, o } of movers[i]) {
+      const px = calm ? 0 : tops[o] - y, t = Math.max(-1.5, Math.min(1.5, px / vh));
+      el.style.transform = `translate3d(${((m.x || 0) * t * u).toFixed(1)}px,${((m.p || 0) * px).toFixed(1)}px,0) rotate(${(m.rot + (m.r || 0) * t).toFixed(2)}deg)`;
+      if (m.fade) el.style.opacity = calm ? 1 : Math.max(.06, Math.min(1, 1.12 - (px / vh) * 1.5)).toFixed(3);
+    }
+    if (s.id == 'kin') { const k = calm ? 0 : Math.floor(y / 22);
+      $$('.lenta', s).forEach(e => { const h = e.firstChild, n = +e.dataset.dir, sh = calm ? 0 : (tops[i] - y) * .45 * n; h.style.transform = `translate3d(${(n < 0 ? -vh * .1 : -vh * .55) - sh * -1}px,0,0)`;
+        for (const f of h.children) { const j = (+f.dataset.k + k) % 12; f.style.backgroundPosition = `${j % 3 * 50}% ${(j / 3 | 0) / 3 * 100}%`; } }); }
+  });
+  if (Math.abs(a) + Math.abs(v) + Math.abs(d) > .004 && !calm) requestAnimationFrame(() => frame()); else on = 0;
+}
+function go() { if (!on) { on = 1; requestAnimationFrame(() => frame()); } }
+addEventListener('scroll', go, { passive: true });
+let lw = innerWidth; addEventListener('resize', () => { if (innerWidth != lw) { lw = innerWidth; if (ph != mq.matches) return build(); cut(); } measure(); frame(true); });
+addEventListener('load', () => { measure(); go(); });
+
+build();
+
+/* ---------- вернулись с внутренней страницы: в тот же мир и на то же место ---------- */
+{ const h = secs.find(s => '#' + s.id == location.hash); if (h) { let was; try { was = JSON.parse(sessionStorage.getItem('vsp-mesto')); } catch (_) {} const to = () => scrollTo({ top: was && was.id == h.id && was.w == innerWidth ? was.y : h.getBoundingClientRect().top + scrollY + innerHeight * .14, behavior: 'instant' }); to(); addEventListener('load', to, { once: true }); } }
+
+/* ---------- свет на первом экране: ждём картинки, но не дольше 2,5 с ---------- */
+const P = window.PEREHOD, pic = (q, ms) => Promise.race([Promise.all($$(q).map(i => i.decode().catch(() => 0))), new Promise(r => setTimeout(r, ms))]);
+const lico = () => { const v = document.documentElement.clientWidth, w = $('.near .room > .w') || $('.w'), W = w.offsetWidth, h = w.offsetHeight, y = parseFloat(getComputedStyle(w).top); return { x: v / 2 - W / 2, y: y - h / 2, w: W, h }; };   // где стоит W
+const I = P.in;
+if (I) {
+  $('.dark')?.remove(); const M = lico(), c = [M.x + M.w / 2, M.y + M.h / 2], el = I.el[0], it = I.d.items[0];
+  if (I.d.from == 'slovo') {   // пришли с главной: слово опускается на своё место, свет разгорается от W
+    const h = $('#mix h1 img'), t = P.box(h); P.hide(h);
+    pic('#mix .room [src]', 2200).then(() => { P.front(I.z, 'svecha', { open: 1, c, ms: 1450, delay: 120, col: [0, 0, 0] }).then(I.end);
+      P.flyTo(el, P.mid(t), 1150, { ex: P.io, ey: P.io }).then(() => { P.show(h); P.fade(el, 1, 0, 260); }); });
+  } else {   // вернулись изнутри: край раскрывается вокруг W, она уже на месте
+    const x = L.find(q => '#' + q.id == location.hash) || L[1];
+    pic('.near .room [src]', 1500).then(() => { P.fade(el.firstChild, it.ten, 0, 420, 260); P.front(I.z, x.kray, { open: 1, c, ms: 1050, col: P.rgb(x.bg) }).then(() => P.fade(el, 1, 0, 200)).then(I.end); });
+  }
+} else if (!calm && scrollY < 40) pic('#mix .room [src]', 2500).then(() => { document.body.classList.add('lit'); setTimeout(() => $('.dark')?.remove(), 1700); });
+else $('.dark')?.remove();
+if (!calm) (window.requestIdleCallback || setTimeout)(() => P.prime([...new Set(['svecha', ...L.map(x => x.ready && x.kray).filter(Boolean)])]), { timeout: 3000 });
+
+/* ---------- переход внутрь: W остаётся на месте, мир вокруг неё закрывается. Дальше подхватывает assets/vspyshki/vnutri.js ---------- */
+const stop = () => { $$('.w').forEach(q => q.style.rotate = '0deg'); a = v = 0; };
+document.addEventListener('click', e => {
+  const a = e.target.closest('a.txt'); if (!a || P.plain(e)) return;
+  e.preventDefault(); if (P.idu) return; P.idu = 1; stop();
+  const s = a.closest('.world'), x = L[secs.indexOf(s)], [ten, buk] = $$('img', $('.room > .w', s)), M = lico(), op = +getComputedStyle(ten).opacity, z = P.layer(x.bg), it = { k: 'w', ...M, ten: op, src: [ten.src, buk.src] }, el = P.put(z, it);
+  // буква проявляется поверх себя же, а тень приходит вместе с краем, чтобы не сложиться с той, что на странице
+  P.fade(el.lastChild, 0, 1, 160); P.fade(el.firstChild, 0, op, 380, 380);
+  P.front(z, x.kray, { c: [M.x + M.w / 2, M.y + M.h / 2], ms: x.kray == 'svecha' ? 820 : 920, col: P.rgb(x.bg) }).then(() => {
+    try { sessionStorage.setItem('vsp-mesto', JSON.stringify({ id: x.id, y: scrollY, w: innerWidth })); } catch (_) {}
+    P.go(x.page, { from: 'mir', bg: x.bg, items: [it] }); });
+});
+
+/* ---------- обратно на сайт: свет гаснет, остаётся слово. Дальше подхватывает assets/vspyshki/menu.js ---------- */
+document.addEventListener('click', e => {
+  const a = e.target.closest('a.back,a.home'); if (!a || P.plain(e)) return;
+  e.preventDefault(); if (P.idu) return; P.idu = 1; stop();
+  const z = P.layer('#000'), R = P.mestoS(), it = { k: 'img', src: P.slovo(), ...R }, el = P.put(z, it), h = $('#mix h1 img'), b = P.box(h), M = lico(), c = [M.x + M.w / 2, M.y + M.h / 2];
+  const near = b.y < innerHeight * .95 && b.y + b.h > 0; let let_;
+  if (near) { P.fade(el, 0, 1, 90); setTimeout(() => P.hide(h), 90); let_ = P.fly(el, P.mid(b), 900, { ex: P.io, ey: P.io }); }
+  else { P.fade(el, 0, 1, 420, 420); let_ = P.fly(el, { cx: c[0], cy: c[1], w: R.w * .82 }, 900, { ex: P.io, ey: P.out }); }   // слова на экране нет: проступает из темноты на месте W
+  Promise.all([let_, P.front(z, 'svecha', { c: near ? [R.x + R.w / 2, R.y + R.h / 2] : c, ms: 900, col: [0, 0, 0] })]).then(() => P.go('index.html', { from: 'slovo', bg: '#000', items: [it] }));
+});
+
+/* ---------- ролики: только по клику ---------- */
+const dl = $('#film'), vd = $('video', dl); $('button', dl).textContent = TEXT.close;
+const chetko = () => !ph && !matchMedia('(pointer:coarse)').matches && !navigator.connection?.saveData; let zhdem = 0;
+// у фильма два файла: 2560×1440 для компьютера и лёгкий для телефона. Сеть не тянет чёткий: продолжаем лёгким с того же места
+vd.addEventListener('waiting', () => { clearTimeout(zhdem); zhdem = setTimeout(() => { if (!dl.open || !vd.src.includes('-1440')) return; const t = vd.currentTime; vd.src = vd.src.replace('-1440', ''); vd.addEventListener('loadedmetadata', () => { vd.currentTime = t; vd.play().catch(() => {}); }, { once: true }); vd.load(); }, 3500); });
+vd.addEventListener('playing', () => clearTimeout(zhdem));
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-film]'); if (b) { const f = b.dataset.film; vd.poster = `${A}video/${f}.webp`; vd.src = `${A}video/${f}${f == 'vspyshki-film' && chetko() ? '-1440' : ''}.mp4`; $('p', dl).textContent = f == 'vspyshki-film' ? TEXT.musFilm : TEXT.musW; dl.showModal(); vd.play().catch(() => {}); }
+  if (e.target == dl || e.target.closest('#film button')) dl.close();
+  if (e.target.closest('#prim')) primer();
+});
+dl.addEventListener('close', () => { vd.pause(); vd.removeAttribute('src'); vd.load(); });
+
+/* ---------- камень примеряет материалы ---------- */
+let pi = 0, busy = 0;
+// в лунке на кнопке лежит то, что примерится следующим; грузится, когда до кнопки остался экран
+const obr = () => { const o = $('#sle .obr'); if (o) o.style.backgroundImage = `url(${A}w/s/${PRIMERKA[pi % PRIMERKA.length][0]}.webp)`; };
+new IntersectionObserver((E, o) => { if (E[0].isIntersecting) { obr(); o.disconnect(); } }, { rootMargin: '100% 0px' }).observe($('#sle'));
+function primer() {
+  if (busy) return; busy = 1; const [f, name] = PRIMERKA[pi++ % PRIMERKA.length], pre = new Image();
+  pre.onload = pre.onerror = () => { $('#sle .mat').textContent = name; obr();
+    $$('#sle .w').forEach(w => { const old = $$('.buk,.novaya', w), n = new Image(); n.className = 'novaya'; n.alt = ''; n.src = pre.src; w.append(n); n.getBoundingClientRect(); n.classList.add('na'); setTimeout(() => { old.forEach(o => o.remove()); busy = 0; }, calm ? 0 : 720); }); };
+  pre.src = src('w/' + f, $('#sle .w').offsetWidth);
+}
+})();
+</script>
+</body>
+</html>

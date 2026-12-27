@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Коллаж · Вспышки · WwolDEM</title>
+<meta name="description" content="Коллаж: рваная бумага, гипс и человек, который рассыпается на кубики.">
+<meta property="og:title" content="Коллаж | Вспышки WwolDEM">
+<meta property="og:description" content="Рвать бумагу, вырезать фотографии и не прятать края.">
+<meta property="og:image" content="https://wwoldem.ru/assets/vspyshki/kollazh/og.jpg">
+<meta property="og:url" content="https://wwoldem.ru/kollazh.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#070807">
+<link rel="icon" type="image/png" href="assets/favicon/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon/favicon.png">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=unbounded:900|inter:400|ibm-plex-mono:400|viaoda-libre:400|old-standard-tt:400i&display=swap">
+
+<script>
+/* ============================================================
+   ТЕКСТ: проверить. Все фразы страницы собраны здесь.
+   ============================================================ */
+window.TEXT = {
+  mesyac:   'сентябрь 2026',
+  intro:    'Захотелось уйти от стерильного экрана: рвать бумагу, вырезать фотографии, класть одну поверх другой и не прятать края.',
+  sayt:     'Открыть сайт HUMAN\u00a0×\u00a0MACHINE',
+  konec:    'Человек и машина, мрамор и пиксели. Из этого вышел отдельный сайт в шести частях.',
+  dalshe:   'декабрь 2026',
+};
+</script>
+
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.bunny.net/unbounded/files/unbounded-cyrillic-900-normal.woff2">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+img{display:block;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+main{position:relative;overflow:clip}
+:root{--k:calc(100vw/1440)}   /* одна точка макета: 1440 на компьютере, 390 на телефоне */
+html{background:#070807}
+body{font:400 max(16px,calc(19*var(--k)))/1.6 Inter,sans-serif;color:#E9E5DA}
+:focus-visible{outline:2px solid #2EC796;outline-offset:6px}
+.mono{font:max(13px,calc(16*var(--k)))/1.4 'IBM Plex Mono',monospace}
+.verh,.niz{position:relative}
+.verh{--vv:clamp(-90*var(--k),100svh - 815*var(--k),0px);height:calc(836*var(--k));margin-top:var(--vv)}   /* в низком окне верх приподнят, чтобы название было видно сразу */
+.niz{height:calc(1420*var(--k))}
+.verh>*,.niz>*{position:absolute}
+.list{filter:drop-shadow(calc(3*var(--k)) calc(12*var(--k)) calc(13*var(--k)) rgba(0,0,0,.6))}
+main img{filter:drop-shadow(0 calc(16*var(--k)) calc(22*var(--k)) rgba(0,0,0,.5))}
+.nazad{left:calc(120*var(--k));top:calc(56*var(--k) - var(--vv));z-index:5}
+.nazad:hover{color:#2EC796}
+h1{font:900 calc(176*var(--k))/1 Unbounded,sans-serif;letter-spacing:-.06em;color:#070807;rotate:-2.5deg;left:calc(112*var(--k));top:calc(604*var(--k))}
+.rch{width:calc(800*var(--k));left:calc(-70*var(--k));top:calc(90*var(--k))}
+.rma{width:calc(800*var(--k));left:calc(722*var(--k));top:calc(108*var(--k))}
+.intro{position:relative;z-index:2;padding:calc(14*var(--k)) 0 calc(70*var(--k)) calc(120*var(--k))}
+.intro p:nth-child(2){width:calc(540*var(--k));margin-top:calc(26*var(--k))}
+/* та же рваная полоска, что на общей странице */
+.intro a{display:inline-block;margin:calc(30*var(--k)) 0 0 -8px;padding:1.35em 2.1em 1.4em;font:900 14px/1 Unbounded,sans-serif;letter-spacing:-.02em;color:#070807;white-space:nowrap;rotate:-1.6deg;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 66' preserveAspectRatio='none'%3E%3Cpath fill='%23fbfaf5' d='M4.4 3.5L8.8 2.5L13.2 4.9L17.6 5.1L22.0 5.2L26.4 3.8L30.8 4.0L35.2 5.3L39.6 5.5L44.0 5.3L48.4 6.3L52.8 6.5L57.2 7.2L61.6 6.2L66.0 5.7L70.4 8.0L74.8 7.0L79.2 8.3L83.6 9.4L88.0 8.1L92.4 7.9L96.8 6.1L101.2 6.5L105.6 5.4L110.0 4.5L114.4 4.2L118.8 5.8L123.2 5.3L127.6 5.7L132.0 5.7L136.4 4.8L140.8 5.6L145.2 4.1L149.6 5.6L154.0 4.2L158.4 3.4L162.8 2.4L167.2 4.6L171.6 5.6L176.0 3.1L180.4 5.6L184.8 5.5L189.2 5.7L193.6 4.2L198.0 4.0L202.4 4.7L206.8 3.1L211.2 2.0L212.8 8.8L214.1 13.2L214.0 17.6L214.0 22.0L214.4 26.4L213.6 30.8L213.8 35.2L213.4 39.6L215.5 44.0L216.1 48.4L215.6 52.8L215.6 62.0L211.2 60.3L206.8 59.0L202.4 59.8L198.0 58.8L193.6 59.0L189.2 57.6L184.8 59.0L180.4 61.1L176.0 60.1L171.6 58.7L167.2 58.8L162.8 59.9L158.4 58.2L154.0 57.7L149.6 58.2L145.2 56.5L140.8 59.3L136.4 61.1L132.0 62.8L127.6 63.6L123.2 62.3L118.8 62.0L114.4 63.3L110.0 62.1L105.6 62.9L101.2 63.6L96.8 63.8L92.4 62.9L88.0 63.1L83.6 65.4L79.2 64.1L74.8 64.9L70.4 66.4L66.0 63.3L61.6 63.8L57.2 64.6L52.8 61.9L48.4 63.1L44.0 64.0L39.6 65.3L35.2 65.6L30.8 65.6L26.4 65.4L22.0 66.5L17.6 65.2L13.2 62.2L8.8 62.8L3.4 57.2L4.1 52.8L4.7 48.4L5.8 44.0L4.8 39.6L6.2 35.2L5.0 30.8L6.4 26.4L6.4 22.0L6.3 17.6L7.6 13.2Z'/%3E%3Cpath fill='%232EC796' d='M8.6 7.7L12.6 6.3L13.7 8.2L18.0 7.7L22.6 9.4L26.9 6.9L31.4 7.9L35.6 7.8L40.0 7.9L44.4 7.8L49.0 10.6L53.2 9.1L57.9 11.8L62.1 9.4L66.6 9.4L70.9 11.1L75.4 10.8L79.6 10.8L84.1 9.9L88.7 12.8L92.8 10.6L97.4 10.0L101.7 9.6L106.0 8.4L109.7 6.7L114.1 6.5L118.1 10.5L122.5 9.7L127.0 10.0L131.4 10.0L135.7 9.4L140.4 8.2L144.6 7.8L149.1 9.1L153.4 7.9L157.7 8.0L162.2 6.6L166.5 9.3L171.2 8.1L175.4 7.0L179.8 9.6L184.2 9.6L188.6 9.5L192.9 8.5L197.6 7.0L201.7 9.4L206.3 6.3L207.4 5.7L208.3 13.3L210.0 13.8L211.0 18.1L211.2 22.4L211.3 26.9L209.8 31.4L209.0 34.5L208.9 38.9L212.3 43.5L212.9 47.9L211.3 52.2L212.7 59.0L207.9 57.0L206.5 56.7L202.0 57.1L197.5 55.2L193.0 55.0L188.6 53.8L184.3 55.9L179.7 56.4L175.4 56.3L171.2 56.1L166.8 56.5L162.1 55.2L157.7 53.4L153.3 53.1L149.0 54.4L144.7 56.0L140.4 56.9L136.0 58.2L131.6 60.0L126.9 59.0L122.5 57.8L118.2 57.8L114.0 60.8L110.4 59.3L106.0 60.0L101.9 58.9L97.2 61.2L93.0 58.6L88.6 59.1L84.1 61.7L79.9 59.4L75.2 62.0L70.9 62.8L66.4 60.7L62.0 61.3L57.5 62.3L53.3 58.9L48.8 60.6L44.4 61.6L40.3 60.5L35.6 62.6L31.5 61.1L27.0 61.4L22.6 62.4L18.2 61.3L13.9 57.5L13.3 58.3L7.5 53.1L7.7 52.3L8.7 47.8L9.9 43.4L8.4 39.1L9.7 34.7L7.6 31.2L10.8 27.1L9.8 22.5L8.7 18.0L10.3 13.6Z'/%3E%3C/svg%3E") 0 0/100% 100%;transition:rotate .35s,translate .25s}
+.intro a:hover{rotate:.8deg;translate:0 -2px}.intro a:active{translate:0 1px}
+.rel{width:calc(1330*var(--k));left:calc(-40*var(--k));top:calc(110*var(--k))}
+.bust{width:calc(720*var(--k));left:calc(690*var(--k));top:calc(440*var(--k))}
+.konec{left:calc(120*var(--k));top:calc(990*var(--k));width:calc(430*var(--k));color:#070807}
+
+.dalshe{position:relative;z-index:3;display:block;height:calc(250*var(--k));min-height:150px;overflow:clip;background:#1d110a;color:#f3d79c}
+.dalshe span{position:absolute;left:calc(120*var(--k));top:calc(48*var(--k));font:italic max(15px,calc(21*var(--k)))/1.2 'Old Standard TT',serif;opacity:.85;color:#f1e4c8}
+.dalshe b{position:absolute;left:calc(114*var(--k));top:calc(94*var(--k));font:400 max(44px,calc(88*var(--k)))/1 'Viaoda Libre',serif}
+.dalshe:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em}
+.dalshe img{position:absolute;right:calc(120*var(--k));top:calc(-46*var(--k));width:calc(380*var(--k))}
+
+/* листы и вырезки кладут на стол с той стороны, где они лежат */
+.zhivo [data-v]{opacity:0;translate:var(--ot,0 40px);transition:translate 1s cubic-bezier(.15,.8,.25,1),opacity .35s ease}
+.zhivo [data-v].vid{opacity:1;translate:none}
+.zhivo .d1{transition-delay:.12s}.zhivo .d2{transition-delay:.24s}
+.sl{--ot:-9vw 0}.sp{--ot:9vw 0}
+
+@media (max-width:760px),(max-aspect-ratio:4/5){
+  :root{--k:calc(100vw/390);--pad:clamp(20px,6vw,56px)}
+  body{font-size:clamp(17px,2.5vw,22px)}
+  .mono{font-size:clamp(14px,2vw,18px)}
+  .verh{--vv:0px;height:calc(382*var(--k))}
+  .verh>.nazad{left:var(--pad);top:14px;padding:8px 0}
+  .rch{width:calc(250*var(--k));left:calc(-52*var(--k));top:calc(72*var(--k))}
+  .rma{width:calc(250*var(--k));left:calc(199*var(--k));top:calc(78*var(--k))}
+  h1{font-size:calc(66*var(--k));left:calc(17*var(--k));top:calc(279*var(--k))}
+  .intro{padding:8px var(--pad) 44px}
+  .intro p:nth-child(2){width:auto;max-width:32em;margin-top:14px}.intro a{margin-top:22px;width:min-content;white-space:normal;line-height:1.3;padding:1.3em 1.9em 1.35em}
+  .niz{height:calc(800*var(--k))}
+  .rel{width:calc(500*var(--k));left:calc(-70*var(--k));top:calc(30*var(--k))}
+  .bust{width:calc(350*var(--k));left:calc(76*var(--k));top:calc(172*var(--k))}
+  .konec{left:var(--pad);top:calc(646*var(--k));width:calc(266*var(--k));font-size:clamp(14px,4vw,30px);line-height:1.5}
+  .dalshe{height:calc(140*var(--k))}
+  .dalshe span{left:var(--pad);top:calc(30*var(--k))}.dalshe b{left:var(--pad);top:calc(56*var(--k));font-size:calc(46*var(--k))}
+  .dalshe img{right:calc(-34*var(--k));top:calc(10*var(--k));width:calc(150*var(--k))}
+}
+</style>
+</head>
+<body data-kray="bumaga" data-bukva="kollazh">
+<script src="assets/vspyshki/perehod.js?v=bf6b8166"></script>
+<script src="assets/vspyshki/vnutri.js?v=eac7f0b7"></script>
+<main>
+<div class="verh">
+  <div class="list sp" data-v data-p=".05" data-rvan="728,-60 1500,-60 1500,640 800,610|#2EC796|8" data-rvan-tel="196,-30 420,-30 420,262 216,248|#2EC796|8"></div>
+  <a class="mono nazad" href="vspyshki.html#kol">← Вспышки</a>
+  <div class="list sl d1" data-v data-rvan="-60,560 1010,520 1040,770 -60,824|#E9E5DA|9" data-rvan-tel="-20,268 366,252 378,356 -20,374|#E9E5DA|9"></div>
+  <img src="assets/vspyshki/kollazh/ruka-chelovek.webp" srcset="assets/vspyshki/kollazh/s/ruka-chelovek.webp 620w, assets/vspyshki/kollazh/ruka-chelovek.webp 1086w" sizes="(max-width:760px),(max-aspect-ratio:4/5) 64vw, 56vw" width="1086" height="724" alt="Мраморная рука тянет палец" class="rch sl" data-v data-px="-.05" data-w-to="1 .47 .02" data-iskra>
+  <img src="assets/vspyshki/kollazh/ruka-mashina.webp" srcset="assets/vspyshki/kollazh/s/ruka-mashina.webp 620w, assets/vspyshki/kollazh/ruka-mashina.webp 1086w" sizes="(max-width:760px),(max-aspect-ratio:4/5) 64vw, 56vw" width="1086" height="724" alt="Навстречу ей рука из чёрной сетки, которая рассыпается на кубики" class="rma sp" data-iz data-v data-px=".05">
+  <h1 class="sl d1" data-v>Коллаж</h1>
+</div>
+<div class="intro"><p class="mono" data-t="mesyac"></p><p data-t="intro"></p><a href="https://wwoldem-human-machine.wwoldem.chatgpt.site" target="_blank" rel="noopener" data-t="sayt"></a></div>
+<div class="niz">
+  <div class="list sp" data-v data-p=".03" data-rvan="180,50 1500,0 1500,500 230,540|#c2beb2|9" data-rvan-tel="44,22 420,4 420,176 58,192|#c2beb2|9"></div>
+  <div class="list sp" data-v data-rvan="860,460 1500,430 1500,1520 900,1520|#2EC796|9" data-rvan-tel="150,168 420,154 420,840 168,840|#2EC796|9"></div>
+  <div class="list sl" data-v data-rvan="-60,900 800,860 840,1190 -60,1230|#E9E5DA|9" data-rvan-tel="-20,612 312,594 328,752 -20,770|#E9E5DA|9"></div>
+  <img src="assets/vspyshki/kollazh/relief.webp" srcset="assets/vspyshki/kollazh/s/relief.webp 1000w, assets/vspyshki/kollazh/relief.webp 1800w" sizes="(max-width:760px),(max-aspect-ratio:4/5) 128vw, 92vw" width="1800" height="600" alt="Рельеф: две девушки в складчатой ткани, край мрамора распадается на точки" loading=lazy class="rel sl d1" data-v data-px="-.03">
+  <img src="assets/vspyshki/kollazh/bust.webp" srcset="assets/vspyshki/kollazh/s/bust.webp 720w, assets/vspyshki/kollazh/bust.webp 1122w" sizes="(max-width:760px),(max-aspect-ratio:4/5) 90vw, 50vw" width="1122" height="1402" alt="Мраморная голова, половина лица рассыпается на пиксели" loading=lazy class="bust d1" data-v data-p="-.05">
+  <p class="konec" data-t="konec"></p>
+</div>
+</main>
+<a class="dalshe" href="klassika.html" data-kray="svecha"><span data-t="dalshe"></span><b>Классика →</b><img src="assets/vspyshki/w/s/barhat.webp" data-w alt="" loading="lazy"></a>
+</body>
+</html>

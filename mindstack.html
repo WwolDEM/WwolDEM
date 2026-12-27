@@ -629,6 +629,7 @@
   </style>
 </head>
 <body>
+<script src="assets/perehody.js?v=5a7cd36a"></script>
 
   <div class="ix" aria-hidden="true"><i class="ix-dots"></i></div>
   <i class="ix-scan" aria-hidden="true"></i>
@@ -971,6 +972,7 @@
         if (!href) return;
         if (href.startsWith('#') || href.startsWith('http') || href.startsWith('mailto') || href.startsWith('tel') || link.hasAttribute('download') || link.getAttribute('target') === '_blank') return;
         e.preventDefault();
+        if (window.KEJS && window.KEJS(link, href)) return;
         navigateTo(href);
       });
       document.body.classList.add('page-enter');

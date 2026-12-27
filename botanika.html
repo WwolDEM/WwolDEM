@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ботаника · Вспышки · WwolDEM</title>
+<meta name="description" content="Ботаника: груша, ласточка, мак, шишка и оранжерея, как в старых атласах растений.">
+<meta property="og:title" content="Ботаника | Вспышки WwolDEM">
+<meta property="og:description" content="Всё выросло из одной нарисованной груши.">
+<meta property="og:image" content="https://wwoldem.ru/assets/vspyshki/botanika/og.jpg">
+<meta property="og:url" content="https://wwoldem.ru/botanika.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F4EFE5">
+<link rel="icon" type="image/png" href="assets/favicon/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon/favicon.png">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=prata:400|manrope:400,600|unbounded:900|ibm-plex-mono:400&display=swap">
+
+<script>
+/* ============================================================
+   ТЕКСТ: проверить. Все фразы страницы собраны здесь.
+   ============================================================ */
+window.TEXT = {
+  mesyac:   'октябрь 2026',
+  intro:    'Всё выросло из одной нарисованной груши. Дальше захотелось проверить: удержится ли этот штрих на птице, доме, шишке.',
+  sayt:     'Открыть сайт VELLUM',
+  dalshe:   'сентябрь 2026',
+};
+</script>
+
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.bunny.net/prata/files/prata-cyrillic-400-normal.woff2">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+img{display:block;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+main{position:relative;overflow:clip}
+:root{--k:calc(100vw/1440)}   /* одна точка макета шириной 1440 */
+html{background:#F4EFE5}
+body{font:400 max(16px,calc(19*var(--k)))/1.6 Manrope,sans-serif;color:#302D28}
+main{height:calc(2560*var(--k));isolation:isolate;background:#F4EFE5 url(assets/vspyshki/botanika/bumaga.webp) 0 0/640px}
+main>*{position:absolute}
+main img{mix-blend-mode:multiply;width:100%}
+h1{font:400 calc(136*var(--k))/1 Prata,serif;letter-spacing:-.04em;left:calc(112*var(--k));top:calc(322*var(--k));z-index:1}
+h2{font:400 max(24px,calc(34*var(--k)))/1.1 Prata,serif}
+.mel{color:#68513D;font-weight:600;font-size:max(14px,calc(16*var(--k)))}
+:focus-visible{outline:2px solid #68513D;outline-offset:6px;border-radius:2px}
+.nazad{left:calc(120*var(--k));top:calc(56*var(--k));z-index:2}
+.nazad:hover{text-decoration:underline;text-underline-offset:.3em}
+.mes{left:calc(120*var(--k));top:calc(286*var(--k))}
+.intro{left:calc(120*var(--k));top:calc(530*var(--k));width:calc(450*var(--k));z-index:1}
+/* та же этикетка с листом, что на общей странице */
+.intro a{display:inline-block;position:relative;margin-top:calc(46*var(--k));padding:1.05em 3.4em 1.05em 1.7em;font:400 17px/1 Prata,serif;color:#302D28;white-space:nowrap;rotate:-1.3deg;background:#fffdf6;box-shadow:inset 0 0 0 5px #fffdf6,inset 0 0 0 6px #9a8462,0 1px 2px rgba(80,60,30,.4),0 9px 18px rgba(80,60,30,.22);transition:rotate .35s,translate .25s}
+.intro a:after{content:"";position:absolute;right:-13px;top:-19px;width:54px;height:78px;background:url(assets/vspyshki/veshchi/s/list-2.webp) center/contain no-repeat;filter:drop-shadow(0 3px 4px rgba(80,60,30,.35));transform-origin:10% 0;transition:rotate .6s cubic-bezier(.3,1.5,.5,1)}
+.intro a:hover{rotate:0deg;translate:0 -2px}.intro a:hover:after{rotate:-14deg}.intro a:active{translate:0 1px}
+figure h2{position:absolute}
+.gru{width:calc(1000*var(--k));left:calc(610*var(--k));top:calc(-4*var(--k))}
+.las{width:calc(820*var(--k));left:calc(10*var(--k));top:calc(930*var(--k))}.las h2{left:calc(110*var(--k));top:calc(650*var(--k))}
+.mak{width:calc(520*var(--k));left:calc(760*var(--k));top:calc(960*var(--k))}.mak h2{left:calc(140*var(--k));top:calc(620*var(--k))}
+.ora{width:calc(860*var(--k));left:calc(500*var(--k));top:calc(1720*var(--k))}.ora h2{left:calc(116*var(--k));top:calc(680*var(--k))}
+.shi{width:calc(560*var(--k));left:calc(20*var(--k));top:calc(1790*var(--k))}.shi h2{left:calc(100*var(--k));top:calc(610*var(--k))}
+
+.dalshe{position:relative;display:block;height:calc(270*var(--k));min-height:170px;overflow:clip;background:#070807;color:#070807}
+.dalshe span{position:absolute;left:calc(120*var(--k));top:calc(34*var(--k));font:max(13px,calc(16*var(--k)))/1.2 'IBM Plex Mono',monospace;color:#E9E5DA}
+.dalshe b{position:absolute;left:calc(112*var(--k));top:calc(104*var(--k));font:900 calc(76*var(--k))/1 Unbounded,sans-serif;letter-spacing:-.06em;rotate:-1.5deg}
+.dalshe img{position:absolute;right:calc(-40*var(--k));top:calc(-10*var(--k));width:calc(470*var(--k))}
+
+/* рисунок проступает от середины, как акварель на мокром листе */
+@property --mok{syntax:'<percentage>';inherits:false;initial-value:100%}
+.zhivo main img[data-v]{--mok:-45%;-webkit-mask-image:radial-gradient(circle at 50% 50%,#000 var(--mok),transparent calc(var(--mok) + 45%));mask-image:radial-gradient(circle at 50% 50%,#000 var(--mok),transparent calc(var(--mok) + 45%));transition:--mok 1.8s cubic-bezier(.3,.1,.3,1)}
+.zhivo main img[data-v].vid{--mok:100%}
+
+@media (max-width:760px),(max-aspect-ratio:4/5){
+  :root{--pad:clamp(20px,6vw,56px)}
+  body{font-size:clamp(17px,2.5vw,22px)}
+  .mel{font-size:clamp(15px,2vw,18px)}
+  h2{font-size:clamp(28px,7.4vw,48px)}
+  main{height:auto;padding-bottom:56px;background-size:420px}
+  main>[class],main>h1{position:relative;left:auto;top:auto}
+  main>.nazad{position:absolute;left:var(--pad);top:14px;padding:8px 0}
+  main>.gru{width:118vw;left:-2vw;margin-top:-4vw}
+  .mes{margin:-2vw var(--pad) 0}
+  h1{margin:6px 0 0 calc(var(--pad) - .03em);font-size:min(17.5vw,150px)}
+  .intro{width:auto;max-width:30em;margin:20px var(--pad) 0}.intro a{margin-top:26px;padding-right:3em}
+  figure:not(.gru){margin-top:64px}
+  figure h2{position:static;margin-top:4px}
+  main>.las{width:108vw;left:-5vw}.las h2{margin:-6vw 0 0 calc(var(--pad) + 5vw)}
+  main>.mak{width:80vw;left:20vw}.mak h2{margin:-16vw 0 0 2vw}
+  main>.shi{width:82vw;left:-3vw}.shi h2{margin:-8vw 0 0 calc(var(--pad) + 3vw)}
+  main>.ora{width:112vw;left:-7vw}.ora h2{margin:2vw 0 0 calc(var(--pad) + 7vw)}
+  .dalshe{--k:calc(100vw/390);height:calc(150*var(--k));min-height:0}
+  .dalshe span{left:var(--pad);top:calc(20*var(--k))}.dalshe b{left:var(--pad);top:calc(66*var(--k));font-size:calc(34*var(--k))}
+  .dalshe img{width:calc(180*var(--k));right:calc(-56*var(--k));top:calc(6*var(--k))}
+}
+</style>
+</head>
+<body data-kray="akvarel" data-bukva="grusha">
+<script src="assets/vspyshki/perehod.js?v=bf6b8166"></script>
+<script src="assets/vspyshki/vnutri.js?v=eac7f0b7"></script>
+<main>
+<a class="mel nazad" href="vspyshki.html#bot">← Вспышки</a>
+<figure class="gru"><img data-iz src="assets/vspyshki/botanika/grusha.webp" srcset="assets/vspyshki/botanika/s/grusha.webp 800w, assets/vspyshki/botanika/grusha.webp 1254w" sizes="(max-width:760px),(max-aspect-ratio:4/5) 118vw, 70vw" width="1254" height="1254" alt="Груша на ветке, рисунок акварелью и тонким штрихом" data-v data-w-to=".52 .57 .3"></figure>
+<p class="mel mes" data-t="mesyac"></p>
+<h1>Ботаника</h1>
+<div class="intro"><p data-t="intro"></p><a class="mel" href="https://claude.ai/artifact/5Rqs7dG3mXixtQ6ApaedC3" target="_blank" rel="noopener" data-t="sayt"></a></div>
+<figure class="las"><img src="assets/vspyshki/botanika/lastochka.webp" srcset="assets/vspyshki/botanika/s/lastochka.webp 800w, assets/vspyshki/botanika/lastochka.webp 1254w" sizes="(max-width:760px),(max-aspect-ratio:4/5) 108vw, 57vw" width="1254" height="1254" alt="Ласточка на сухой ветке" loading=lazy data-v><figcaption><h2>Ласточка</h2></figcaption></figure>
+<figure class="mak"><img src="assets/vspyshki/botanika/mak.webp" srcset="assets/vspyshki/botanika/s/mak.webp 800w, assets/vspyshki/botanika/mak.webp 1024w" sizes="(max-width:760px),(max-aspect-ratio:4/5) 80vw, 36vw" width="1024" height="1536" alt="Сухая коробочка мака на стебле" loading=lazy data-v><figcaption><h2>Мак</h2></figcaption></figure>
+<figure class="shi"><img src="assets/vspyshki/botanika/shishka.webp" srcset="assets/vspyshki/botanika/s/shishka.webp 800w, assets/vspyshki/botanika/shishka.webp 1254w" sizes="(max-width:760px),(max-aspect-ratio:4/5) 82vw, 39vw" width="1254" height="1254" alt="Сосновая шишка" loading=lazy data-v><figcaption><h2>Шишка</h2></figcaption></figure>
+<figure class="ora"><img src="assets/vspyshki/botanika/oranzhereya.webp" srcset="assets/vspyshki/botanika/s/oranzhereya.webp 800w, assets/vspyshki/botanika/oranzhereya.webp 1254w" sizes="(max-width:760px),(max-aspect-ratio:4/5) 112vw, 60vw" width="1254" height="965" alt="Стеклянная оранжерея с пальмами внутри" loading=lazy data-v><figcaption><h2>Оранжерея</h2></figcaption></figure>
+</main>
+<a class="dalshe" href="kollazh.html" data-kray="bumaga"><i data-rvan="-40,92 760,74 786,206 -40,222|#E9E5DA|8" data-rvan-tel="-20,54 236,48 244,118 -20,126|#E9E5DA|8"></i><img src="assets/vspyshki/kollazh/s/ruka-mashina.webp" width="620" height="413" alt="" loading="lazy"><span data-t="dalshe"></span><b>Коллаж →</b></a>
+</body>
+</html>

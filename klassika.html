@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Классика · Вспышки · WwolDEM</title>
+<meta name="description" content="Классика: картины, статуи, скрипка, витражи и одна буква W, которая проходит через них все.">
+<meta property="og:title" content="Классика | Вспышки WwolDEM">
+<meta property="og:description" content="Картины, статуи, скрипка, витражи. И одна W.">
+<meta property="og:image" content="https://wwoldem.ru/assets/vspyshki/klassika/og.jpg">
+<meta property="og:url" content="https://wwoldem.ru/klassika.html">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1d110a">
+<link rel="icon" type="image/png" href="assets/favicon/favicon.png">
+<link rel="apple-touch-icon" href="assets/favicon/favicon.png">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=viaoda-libre:400|old-standard-tt:400,400i|prata:400|manrope:600&display=swap">
+
+<script>
+/* ============================================================
+   ТЕКСТ: проверить. Все фразы страницы собраны здесь.
+   ============================================================ */
+window.TEXT = {
+  intro:    'Всё началось со вставок с живописью в «Доме, который построил Джек». Захотелось взять классическое искусство целиком: картины, статуи, скрипку, витражи. Одна буква W проходит через них все.',
+  rolik:    'Ролик, 45 секунд. Декабрь 2026',
+  kasanie:  'Рука с фрески Микеланджело тянется к букве W на фоне неба Рёйсдала',
+  plakat:   'Пост о новом кейсе. Картина: Давид, портрет Лавуазье с женой',
+  bukva:    'Пробы аватарки для канала. Мазки на этой настоящие, вырезаны из картин Ван Гога.',
+  storis:   'Он поставил лайк, она ответила. Анонс Enter на картине Бёрн-Джонса «Песня любви», 10 секунд.',
+  dalshe:   'октябрь 2026',
+};
+</script>
+
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://fonts.bunny.net/viaoda-libre/files/viaoda-libre-cyrillic-400-normal.woff2">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+img{display:block;height:auto}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+main{position:relative;overflow:clip}
+:root{--k:calc(100vw/1440)}   /* одна точка макета шириной 1440 */
+html{background:#1d110a}
+body{font:max(17px,calc(25*var(--k)))/1.45 'Old Standard TT',serif;color:#f1e4c8}
+h1,h2{font-family:'Viaoda Libre',serif;font-weight:400;line-height:1}
+h2{font-size:calc(76*var(--k))}
+.pod{font-style:italic;font-size:max(15px,calc(21*var(--k)));line-height:1.4;opacity:.85}
+section{position:relative;overflow:clip}
+:focus-visible{outline:2px solid #f3d79c;outline-offset:6px}
+
+.a{height:clamp(560px,100svh,72vw)}
+.a .foto{position:absolute;right:0;top:0;bottom:0;width:calc(620*var(--k))}
+.a .foto img{width:100%;height:100%;object-fit:cover;object-position:50% 36%}
+@media (max-height:59.6vw){.a .foto img{object-position:50% 64%}}   /* слово «ТЕАТР» на заставке видно целиком или не видно совсем */
+.a .foto:after{content:"";position:absolute;left:0;top:0;bottom:0;width:calc(220*var(--k));background:linear-gradient(90deg,#1d110a,rgba(29,17,10,0));pointer-events:none}
+.tx{position:absolute;left:calc(120*var(--k));top:0;bottom:0;width:calc(700*var(--k));padding:calc(86*var(--k)) 0 calc(56*var(--k));display:flex;flex-direction:column}
+.nazad{position:absolute;z-index:3;left:calc(120*var(--k));top:calc(56*var(--k));font-size:max(16px,calc(21*var(--k)))}
+.nazad:hover,.dalshe:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
+h1{font-size:min(calc(172*var(--k)),25svh);color:#f3d79c;margin:auto 0 0 -.045em}
+.tx p:not(.pod){width:calc(560*var(--k));margin-top:min(calc(60*var(--k)),6svh)}
+.tx .pod{margin-top:auto}
+.play{position:absolute;inset:0;z-index:2;display:block;width:100%}
+.play i{position:absolute;left:49%;top:50%;width:92px;height:92px;margin:-46px;border-radius:50%;border:1.5px solid #f3d79c;background:rgba(29,17,10,.45);transition:background .3s,scale .3s}
+.play i:after{content:"";position:absolute;left:36px;top:28px;border:17px solid transparent;border-left:27px solid #f3d79c;border-right:0}
+.play:hover i{background:rgba(29,17,10,.8);scale:1.06}
+.play:focus-visible{outline-offset:-8px}
+
+.t{height:calc(1240*var(--k));background:#33383a}
+.t>*{position:absolute}
+.kas{left:0;top:0;width:calc(820*var(--k))}
+.t h2.h1{left:calc(896*var(--k));top:calc(88*var(--k))}.t .p1{left:calc(902*var(--k));top:calc(186*var(--k));width:calc(420*var(--k))}
+.pla{left:calc(760*var(--k));top:calc(480*var(--k));width:calc(560*var(--k));box-shadow:0 calc(30*var(--k)) calc(70*var(--k)) rgba(0,0,0,.5)}
+.t h2.h2{left:calc(112*var(--k));top:calc(1066*var(--k));font-size:calc(52*var(--k))}.t .p2{left:calc(290*var(--k));top:calc(1068*var(--k));width:calc(430*var(--k))}
+
+.v{height:calc(960*var(--k));background:#151e4f}
+.v>*{position:absolute}
+.v .big{left:0;top:0;width:calc(960*var(--k))}
+.v h2{left:calc(1016*var(--k));top:calc(80*var(--k));color:#ede268}
+.v p{left:calc(1020*var(--k));top:calc(190*var(--k));width:calc(330*var(--k))}
+.v .sm{left:calc(1020*var(--k));width:calc(230*var(--k))}.v .s1{top:calc(420*var(--k))}.v .s2{top:calc(666*var(--k))}
+
+.s{height:calc(900*var(--k));background:linear-gradient(#1d331d,#0f1c0c)}
+.s h2{position:absolute;left:calc(112*var(--k));top:calc(88*var(--k));color:#d9ae6c}
+.s>p{position:absolute;left:calc(120*var(--k));top:calc(194*var(--k));width:calc(310*var(--k))}
+.lenta{position:absolute;left:calc(470*var(--k));right:0;top:calc(80*var(--k));display:flex;gap:calc(16*var(--k));overflow-x:auto;scrollbar-width:none;padding-right:calc(120*var(--k));scroll-snap-type:x proximity;overscroll-behavior-x:contain}
+.lenta::-webkit-scrollbar{display:none}
+.lenta>*{position:relative;flex:none;scroll-snap-align:start}
+.lenta img{width:auto;height:calc(740*var(--k))}
+.lenta:focus-visible{outline-offset:-3px}
+.lenta .play{position:relative;width:auto}
+
+.dalshe{position:relative;display:block;height:calc(250*var(--k));min-height:150px;overflow:clip;background:#F4EFE5;color:#302D28}
+.dalshe span{position:absolute;left:calc(120*var(--k));top:calc(52*var(--k));font:600 max(13px,calc(15*var(--k)))/1.2 Manrope,sans-serif;color:#68513D}
+.dalshe b{position:absolute;left:calc(112*var(--k));top:calc(92*var(--k));font:400 max(40px,calc(76*var(--k)))/1 Prata,serif;letter-spacing:-.03em}
+.dalshe img{position:absolute;right:calc(90*var(--k));top:calc(-60*var(--k));width:calc(480*var(--k));mix-blend-mode:multiply}
+dialog{border:0;margin:auto;background:none;color:inherit;overflow:visible}
+dialog::backdrop{background:rgba(8,5,3,.92)}
+dialog video{display:block;max-width:92vw;height:min(84svh,163vw);aspect-ratio:9/16;background:#000}
+dialog button{margin-top:12px;padding:6px 0;text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px}
+
+/* картины проступают, будто к ним поднесли свечу */
+.zhivo img[data-v]{filter:brightness(.3);transition:filter 1.4s ease}
+.zhivo img[data-v].vid{filter:none}
+.zhivo :not(img)[data-v]{opacity:0;translate:0 18px;transition:opacity .9s ease,translate .9s ease}
+.zhivo :not(img)[data-v].vid{opacity:1;translate:none}
+
+/* ---------- телефон и планшет вертикально: картинка и текст друг под другом ---------- */
+@media (max-width:760px),(max-aspect-ratio:4/5){
+  :root{--pad:clamp(20px,6vw,56px)}
+  body{font-size:clamp(18px,2.6vw,24px)}
+  h2{font-size:clamp(46px,12.5vw,84px)}
+  .pod{font-size:clamp(16px,2.2vw,20px)}
+  .a{height:auto;padding-bottom:64px}
+  .a .foto{position:relative;width:100%;height:66svh}
+  .a .foto img{object-position:50% 76%}
+  .a .foto:after{inset:0;width:auto;background:linear-gradient(#1d110a 0,rgba(29,17,10,0) 20%,rgba(29,17,10,0) 62%,#1d110a 99%)}
+  .play i{top:44%;scale:.8}.play:hover i{scale:.84}
+  .tx{position:static;width:auto;padding:0 var(--pad);display:block}
+  .nazad{left:var(--pad);top:14px;padding:8px 0;font-size:18px}
+  h1{position:relative;z-index:2;font-size:min(20.5vw,170px);margin:-.72em 0 0 -.04em;pointer-events:none}
+  .tx p:not(.pod){width:auto;max-width:34em;margin-top:22px}
+  .tx .pod{margin-top:22px}
+  .t,.v,.s{height:auto}
+  .t>*,.v>*,.s>p,.s h2,.lenta{position:static;width:auto}
+  .t{padding-bottom:72px}
+  .kas{width:100%}
+  .t h2.h1,.t h2.h2,.v h2,.s h2{margin:32px var(--pad) 0;font-size:clamp(46px,12.5vw,84px)}
+  .t .p1,.t .p2,.v p,.s>p{margin:10px var(--pad) 0;width:auto;max-width:30em}
+  .pla{width:76vw;margin:56px 0 0 auto;box-shadow:0 18px 44px rgba(0,0,0,.5)}
+  .v{padding-bottom:64px}
+  .v .big{width:100%}
+  .v .sm{display:inline-block;width:calc(50vw - var(--pad) - 6px);margin-top:30px}.v .s1{margin-left:var(--pad)}.v .s2{margin-left:12px}
+  .s{padding:28px 0 64px}
+  .lenta{margin-top:30px;gap:12px;padding:0 var(--pad);scroll-padding-left:var(--pad)}
+  .lenta img{width:min(66vw,420px);height:auto}
+  .dalshe{height:clamp(150px,30vw,250px)}
+  .dalshe span{left:var(--pad);top:36px}.dalshe b{left:var(--pad);top:62px;font-size:clamp(38px,10vw,76px)}
+  .dalshe img{right:-12vw;top:-6vw;width:52vw}
+}
+</style>
+</head>
+<body data-kray="svecha" data-bukva="barhat">
+<script src="assets/vspyshki/perehod.js?v=bf6b8166"></script>
+<script src="assets/vspyshki/vnutri.js?v=eac7f0b7"></script>
+<main>
+<section class="a">
+  <a class="nazad" href="vspyshki.html#kla">← Вспышки</a>
+  <div class="foto"><img src="assets/vspyshki/klassika/w-poster.webp" srcset="assets/vspyshki/klassika/s/w-poster.webp 820w, assets/vspyshki/klassika/w-poster.webp 1080w" sizes="(max-width:760px),(max-aspect-ratio:4/5) 100vw, 43vw" width="1080" height="1920" alt="Обтянутая бархатом буква W в золотой раме на театральной сцене со свечами" data-ta-zhe=".985 .084 .063 1.046" data-w-to=".534 .549 .95">
+    <button class="play" type="button" data-rolik="klassika/w" data-cover="klassika/w-poster.webp" aria-label="Смотреть ролик, 45 секунд"><i></i></button></div>
+  <div class="tx"><h1>Классика</h1><p data-t="intro"></p><p class="pod" data-t="rolik"></p></div>
+</section>
+<section class="t">
+  <img src="assets/vspyshki/klassika/kasanie.webp" srcset="assets/vspyshki/klassika/s/kasanie.webp 820w, assets/vspyshki/klassika/kasanie.webp 1700w" sizes="(max-width:760px),(max-aspect-ratio:4/5) 100vw, 57vw" width="1700" height="2125" alt="Рука с фрески касается каменной буквы W, и та становится золотой" loading=lazy class="kas" data-v>
+  <h2 class="h1">Касание</h2><p class="pod p1" data-t="kasanie"></p>
+  <img src="assets/vspyshki/klassika/plakat.webp" srcset="assets/vspyshki/klassika/s/plakat.webp 700w, assets/vspyshki/klassika/plakat.webp 1200w" sizes="(max-width:760px),(max-aspect-ratio:4/5) 76vw, 39vw" width="1200" height="1500" alt="Плакат «Новый кейс. Enter знакомства» на картине Давида" loading=lazy class="pla" data-v>
+  <h2 class="h2">Плакат</h2><p class="pod p2" data-t="plakat"></p>
+</section>
+<section class="v">
+  <img src="assets/vspyshki/klassika/w-vangogh.webp" srcset="assets/vspyshki/klassika/s/w-vangogh.webp 820w, assets/vspyshki/klassika/w-vangogh.webp 1280w" sizes="(max-width:760px),(max-aspect-ratio:4/5) 100vw, 67vw" width="1280" height="1280" alt="Жёлтая буква W из мазков Ван Гога на синем звёздном небе" loading=lazy class="big" data-v>
+  <h2>Буква W</h2><p data-t="bukva"></p>
+  <img src="assets/vspyshki/klassika/w-svechi.webp" srcset="assets/vspyshki/klassika/s/w-svechi.webp 360w, assets/vspyshki/klassika/w-svechi.webp 560w" sizes="(max-width:760px),(max-aspect-ratio:4/5) 44vw, 16vw" width="560" height="560" alt="Буква W из воска с тремя горящими свечами" loading=lazy class="sm s1" data-v><img src="assets/vspyshki/klassika/w-skripka.webp" srcset="assets/vspyshki/klassika/s/w-skripka.webp 360w, assets/vspyshki/klassika/w-skripka.webp 560w" sizes="(max-width:760px),(max-aspect-ratio:4/5) 44vw, 16vw" width="560" height="560" alt="Буква W из дерева, как скрипка" loading=lazy class="sm s2" data-v>
+</section>
+<section class="s">
+  <h2>Сторис</h2><p data-t="storis"></p>
+  <div class="lenta" data-lenta tabindex="0" role="group" aria-label="Кадры сторис, листаются вбок">
+    <button class="play" type="button" data-rolik="klassika/story" data-cover="klassika/story-1.webp" aria-label="Смотреть сторис, 10 секунд"><img src="assets/vspyshki/klassika/story-1.webp" srcset="assets/vspyshki/klassika/s/story-1.webp 520w, assets/vspyshki/klassika/story-1.webp 860w" sizes="(max-width:760px),(max-aspect-ratio:4/5) 66vw, 29vw" width="860" height="1529" alt="Он поставил лайк" loading=lazy data-v><i></i></button>
+    <div><img src="assets/vspyshki/klassika/story-2.webp" srcset="assets/vspyshki/klassika/s/story-2.webp 520w, assets/vspyshki/klassika/story-2.webp 860w" sizes="(max-width:760px),(max-aspect-ratio:4/5) 66vw, 29vw" width="860" height="1529" alt="Она ответила" loading=lazy data-v></div>
+    <div><img src="assets/vspyshki/klassika/story-3.webp" srcset="assets/vspyshki/klassika/s/story-3.webp 520w, assets/vspyshki/klassika/story-3.webp 860w" sizes="(max-width:760px),(max-aspect-ratio:4/5) 66vw, 29vw" width="860" height="1529" alt="Enter. Сайт знакомств для студентов. 18+. Неофициальный студенческий проект" loading=lazy data-v></div>
+  </div>
+</section>
+<a class="dalshe" href="botanika.html" data-kray="akvarel"><span data-t="dalshe"></span><b>Ботаника →</b><img src="assets/vspyshki/botanika/s/grusha.webp" data-a="assets/vspyshki/botanika/grusha-a.webp" width="800" height="800" alt="" loading="lazy"></a>
+</main>
+</body>
+</html>

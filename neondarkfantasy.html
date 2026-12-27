@@ -470,6 +470,7 @@
   </style>
 </head>
 <body>
+<script src="assets/perehody.js?v=5a7cd36a"></script>
 
   <!-- вступление: золотая щель и раскрывающиеся «веки» -->
   <div class="intro-lids" aria-hidden="true"><i class="lid lid--t"></i><i class="lid lid--b"></i><i class="slit"></i></div>
@@ -1119,6 +1120,7 @@ R(<span class="s">"Lantern|Torch"</span>,    Copper,    Glow.Bright),</div>
         if (!href) return;
         if (href.startsWith('#') || href.startsWith('http') || href.startsWith('mailto') || href.startsWith('tel') || link.hasAttribute('download') || link.getAttribute('target') === '_blank') return;
         e.preventDefault();
+        if (window.KEJS && window.KEJS(link, href)) return;
         var target = href.split('/').pop().split('?')[0] || 'index.html';
         overlay.style.background = PAGE_COLORS[target] || '#0a0a0a';
         accentBar.style.background = PAGE_ACCENT[target] || '#2ec796';

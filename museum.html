@@ -322,6 +322,7 @@
   </style>
 </head>
 <body>
+<script src="assets/perehody.js?v=5a7cd36a"></script>
 
   <!-- курсор-ромб -->
   <div class="cursor" id="cursor" aria-hidden="true">
@@ -615,6 +616,7 @@
         if (!href) return;
         if (href.startsWith('#') || href.startsWith('http') || href.startsWith('mailto') || href.startsWith('tel') || link.hasAttribute('download') || link.getAttribute('target') === '_blank') return;
         e.preventDefault();
+        if (window.KEJS && window.KEJS(link, href)) return;
         navigateTo(href);
       });
       window.addEventListener('pageshow', function (e) {

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Мимо · WwolDEM</title>
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<!-- GitHub Pages показывает этот файл по любому битому адресу, в том числе /a/b/c, поэтому все пути здесь от корня -->
+<link rel="icon" type="image/png" href="/assets/favicon/favicon.png">
+<link rel="preconnect" href="https://fonts.bunny.net">
+<link rel="stylesheet" href="https://fonts.bunny.net/css?family=unbounded:900|ibm-plex-mono:400|space-mono:400|inter:300&display=swap">
+<link rel="prefetch" href="/">
+
+<script>
+/* Материалы букв из assets/vspyshki/w/s; каждый раз выпадают два разных. */
+const MATERIAL = ['barhat', 'farfor', 'vitrazh', 'mozaika', 'lazurit', 'izrazcy', 'kinoplenka', 'skripka', 'vyshivka', 'plakat', 'kollazh', 'volna', 'kamni', 'mramor', 'atlas', 'van-gog', 'vosk', 'inicial', 'cianotipiya', 'vse-vmeste'];
+</script>
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--accent:#2ec796;--muted:rgba(255,255,255,.62);--pad:48px;--cw:calc(min(1200px,100vw) - 2*var(--pad));--ease:cubic-bezier(.22,1,.36,1);
+  --c:min(var(--cw)/5.4,38svh);--g:calc(var(--c)*.07)}   /* c: высота буквы, g: просвет */
+html{background:#000;-webkit-text-size-adjust:100%}
+body{min-height:100svh;background:#000;color:#fff;overflow-x:hidden;display:grid;grid-template-columns:minmax(0,1fr);align-items:center;font:300 clamp(16px,2vw,22px)/1.45 Inter,sans-serif}
+main{position:relative;width:min(1200px,100%);margin:0 auto;padding:56px var(--pad)}
+.ui{font-family:'Space Mono','IBM Plex Mono',monospace;font-weight:400}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:4px}
+
+.nad{font-size:12px;letter-spacing:.02em;color:var(--muted);margin-bottom:30px}
+.nad i{font-style:normal;color:var(--accent)}
+
+/* МИМО: обе М это буква W вверх ногами */
+.slovo{display:flex;flex-wrap:wrap;gap:var(--g);user-select:none;-webkit-user-select:none}
+.m{position:relative;display:block;flex:none;width:calc(var(--c)*1.369);height:var(--c);cursor:pointer}
+.m>span{position:absolute;inset:0;transform:rotate(180deg)}
+.m img{position:absolute;width:103.63%;left:-2.07%;top:-24.42%;height:auto;pointer-events:none}   /* по краям буквы внутри картинки */
+.b{flex:none;font:900 calc(var(--c)/.75)/.75 Unbounded,sans-serif;height:var(--c)}
+.b.i{margin:0 calc(var(--c)*-.08)}.b.o{margin:0 calc(var(--c)*-.043)}
+.per{display:none}
+
+.pod{margin-top:clamp(26px,4.4svh,44px);display:grid;gap:26px;justify-items:start}
+.adres{font-size:13px;color:var(--muted);overflow-wrap:anywhere;margin-bottom:8px}.adres b{font-weight:400;color:#fff}
+.kn{font-size:12px}
+.kn a{display:inline-flex;align-items:center;min-height:44px}
+.kn .gl{gap:10px;padding:0 30px;border-radius:100px;background:var(--accent);color:#0a0a0a;transition:filter .2s}.kn .gl:hover{filter:brightness(1.08)}
+.kn .gl b{font-weight:400;transition:translate .25s var(--ease)}.kn .gl:hover b{translate:4px}
+
+/* имя, в которое собирается слово; размеры те же, что у заголовка главной */
+.imya{position:absolute;left:var(--pad);right:var(--pad);top:0;font:900 clamp(58px,11vw,138px)/.92 Unbounded,sans-serif;letter-spacing:-.03em;visibility:hidden;pointer-events:none}
+.imya span{display:inline-block}.imya .b2{color:var(--accent)}
+
+@media (max-width:900px){:root{--pad:24px}}
+@media (max-width:768px){:root{--pad:20px}}
+@media (max-width:600px) and (max-aspect-ratio:4/5){   /* телефон: МИ над МО */
+  :root{--c:min(var(--cw)/2.72,25svh);--g:calc(var(--c)*.09)}
+  .per{display:block;flex-basis:100%;height:0;margin-top:calc(var(--g)*-1)}
+  .nad{margin-bottom:24px}.kn .gl{padding:0 26px}
+}
+@media (max-height:520px){main{padding-block:28px}.nad{margin-bottom:18px}.pod{margin-top:20px;gap:14px}:root{--c:min(var(--cw)/5.4,34svh)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>   <!-- ТЕКСТ: проверить -->
+  <p class="nad ui"><i>●</i> 404 · страница не найдена</p>
+  <h1 class="vh">Мимо</h1>
+  <div class="slovo" id="slovo" aria-hidden="true">
+    <span class="m"><span><img src="" width="760" height="682" alt=""></span></span><b class="b i">И</b><i class="per"></i><span class="m"><span><img src="" width="760" height="682" alt=""></span></span><b class="b o">О</b>
+  </div>
+  <div class="pod">
+    <div><p class="adres ui" id="adres" hidden></p><p>По этому адресу ничего нет.</p></div>
+    <p class="kn ui"><a class="gl" id="domoy" href="/">на главную <b>→</b></a></p>
+  </div>
+  <div class="imya" id="imya" aria-hidden="true"><span class="b1">Wwol</span><span class="b2">DEM</span></div>
+</main>
+
+<script>
+(() => {
+const $ = s => document.querySelector(s), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const M = [...document.querySelectorAll('.m')], src = n => `/assets/vspyshki/w/s/${n}.webp`, rnd = a => a[Math.random() * a.length | 0];
+
+/* материалы: два разных */
+const teper = []; M.forEach((m, i) => { teper[i] = rnd(MATERIAL.filter(n => !teper.includes(n))); m.querySelector('img').src = src(teper[i]); });
+
+/* какой адрес искали */
+let put = location.pathname; try { put = decodeURIComponent(put); } catch (_) {}
+if (!/^\/(404(\.html)?)?$/.test(put)) { const a = $('#adres'), b = document.createElement('b'); b.textContent = put.length > 60 ? put.slice(0, 60) + '…' : put; a.append('wwoldem.ru', b); a.hidden = false; }
+if (calm) return;
+const EASE = 'cubic-bezier(.5,0,.15,1)', wait = ms => new Promise(r => setTimeout(r, ms)), bukvy = [...document.querySelectorAll('.b')];
+let ushli = false;
+
+/* вход: стоят две W, по очереди переворачиваются, и получается МИМО. Конец тот же, что без движения. */
+const zhdu = document.fonts.load('900 100px Unbounded', 'ИОWwol').catch(() => {}), kart = M.map(m => m.querySelector('img').decode().catch(() => {}));
+const V = [...M, ...bukvy].map(e => e.animate([{ opacity: 0 }, { opacity: 0 }], { duration: 1e6 }));
+Promise.race([Promise.all([zhdu, ...kart]), wait(2500)]).then(() => {
+  V.forEach(a => a.cancel()); if (ushli) return;
+  M.forEach((m, i) => { m.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 350, fill: 'backwards' }); m.firstElementChild.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(180deg)' }], { duration: 950, delay: 420 + i * 170, easing: EASE, fill: 'backwards' }); });
+  bukvy.forEach((b, i) => b.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 420, delay: 1050 + i * 170, fill: 'backwards' }));
+});
+
+/* по М можно нажать: сделает оборот и сменит материал */
+M.forEach((m, i) => { let zanyat = false; m.addEventListener('click', async () => {
+  if (zanyat || ushli) return; zanyat = true; const n = rnd(MATERIAL.filter(x => !teper.includes(x))), im = new Image(); im.src = src(n); await im.decode().catch(() => {}); teper[i] = n;
+  if (!ushli) { const a = m.firstElementChild.animate([{ transform: 'rotate(180deg)' }, { transform: 'rotate(540deg)' }], { duration: 900, easing: EASE }); setTimeout(() => m.querySelector('img').src = src(n), 430); await a.finished.catch(() => {}); }
+  zanyat = false; }); });
+
+/* на главную: МИМО перестраивается в WwolDEM. Место имени уходит в assets/perehody.js, и на главной оно едет на место заголовка. */
+const ink = (g, f) => { const c = ink.c || (ink.c = document.createElement('canvas').getContext('2d')); c.font = `900 ${f}px Unbounded`; const m = c.measureText(g); return { l: -m.actualBoundingBoxLeft, r: m.actualBoundingBoxRight, a: m.actualBoundingBoxAscent, d: m.actualBoundingBoxDescent }; };
+// снимок имени: главная кладёт его до первого кадра, чтобы между страницами не было пустоты
+const snimok = (im, f) => { const c = document.createElement('canvas'), k = Math.min(3, devicePixelRatio || 1), B = im.getBoundingClientRect(), g = 20, x = c.getContext('2d'); c.width = (B.width + g * 2) * k; c.height = (B.height + g * 2) * k; x.scale(k, k); x.font = `900 ${f}px Unbounded`;
+  for (const s of im.children) { x.fillStyle = getComputedStyle(s).color; const n = document.createElement('i'); n.style.cssText = 'display:inline-block'; s.append(n); const y = n.getBoundingClientRect().bottom; n.remove(); const t = s.firstChild; for (let i = 0; i < t.length; i++) { const q = document.createRange(); q.setStart(t, i); q.setEnd(t, i + 1); x.fillText(t.data[i], q.getBoundingClientRect().left - B.left + g, y - B.top + g); } }
+  return { u: c.toDataURL(), x: B.left - g, y: B.top - g, w: B.width + g * 2, h: B.height + g * 2 }; };
+$('#domoy').addEventListener('click', e => {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+  if (ushli) { e.preventDefault(); return; }
+  try {
+    const im = $('#imya'), t = im.querySelector('.b1').firstChild, f = parseFloat(getComputedStyle(im).fontSize), R = e => e.getBoundingClientRect(), S = R($('#slovo'));
+    im.style.top = (S.top + S.height / 2 - R(im).height / 2 - R(im.parentNode).top) + 'px';
+    const niz = document.createElement('i'); niz.style.cssText = 'display:inline-block'; im.querySelector('.b1').append(niz); const base = R(niz).bottom; niz.remove();
+    const glyph = i => { const q = document.createRange(); q.setStart(t, i); q.setEnd(t, i + 1); const k = ink(t.data[i], f), x = q.getBoundingClientRect().left; return { x: x + (k.l + k.r) / 2, y: base + (k.d - k.a) / 2, w: k.r - k.l, h: k.a + k.d }; };
+    const O = bukvy[1], k = ink('О', parseFloat(getComputedStyle(O).fontSize)), o = R(O);
+    // [что едет, его середина, ширина и высота, куда]
+    const X = [...M.map((m, i) => { const r = R(m); return [m, r.left + r.width / 2, r.top + r.height / 2, r.width, r.height, glyph(i)]; }), [O, o.left + (k.l + k.r) / 2, o.bottom + (k.d - k.a) / 2, k.r - k.l, k.a + k.d, glyph(2)]];
+    e.preventDefault(); ushli = true; const ms = 1000, keep = { fill: 'both', easing: EASE };
+    document.getAnimations().forEach(a => a.effect.getTiming().iterations === 1 && a.finish());
+    X.forEach(([el, x, y, w, h, g], i) => { const r = R(el), ox = x - r.left, oy = y - r.top; el.style.transformOrigin = `${ox}px ${oy}px`; el.style.zIndex = 2; el.style.position = 'relative';
+      el.animate([{ transform: 'none' }, { transform: `translate(${g.x - x}px,${g.y - y}px) scale(${g.w / w},${g.h / h})` }], { duration: ms, delay: i * 60, ...keep }); });
+    M.forEach((m, i) => m.firstElementChild.animate([{ transform: 'rotate(180deg)' }, { transform: 'rotate(360deg)' }], { duration: ms, delay: i * 60, ...keep }));
+    bukvy[0].animate([{ opacity: 1 }, { opacity: 0 }], { duration: 320, fill: 'both' });
+    document.querySelectorAll('.nad,.pod').forEach(x => x.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 300, fill: 'both' }));
+    im.style.visibility = 'visible'; const b1 = im.querySelector('.b1'), b2 = im.querySelector('.b2');
+    b2.animate([{ opacity: 0, transform: 'translateX(.35em)' }, { opacity: 1, transform: 'none' }], { duration: 560, delay: 620, fill: 'both', easing: 'cubic-bezier(.22,1,.36,1)' });
+    b1.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: ms + 60, fill: 'both' });
+    X.forEach(([el]) => el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, delay: ms + 200, fill: 'forwards' }));
+    let gone = false; const go = () => { if (gone) return; gone = true; const r = R(b1); try { sessionStorage.setItem('mimo-p', JSON.stringify({ x: r.left, y: r.top, pic: snimok(im, f), t: Date.now() })); sessionStorage.setItem('wdIntroShown', '1'); } catch (_) {} location.href = '/'; };
+    setTimeout(go, ms + 520);
+  } catch (err) { if (ushli) location.href = '/'; }
+});
+addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
+})();
+</script>
+</body>
+</html>
