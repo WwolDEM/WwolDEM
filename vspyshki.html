@@ -455,12 +455,14 @@ document.addEventListener('click', e => {
 
 /* ---------- ролики: только по клику ---------- */
 const dl = $('#film'), vd = $('video', dl); $('button', dl).textContent = TEXT.close;
-const chetko = () => !ph && !matchMedia('(pointer:coarse)').matches && !navigator.connection?.saveData; let zhdem = 0;
-// у фильма два файла: 2560×1440 для компьютера и лёгкий для телефона. Сеть не тянет чёткий: продолжаем лёгким с того же места
-vd.addEventListener('waiting', () => { clearTimeout(zhdem); zhdem = setTimeout(() => { if (!dl.open || !vd.src.includes('-1440')) return; const t = vd.currentTime; vd.src = vd.src.replace('-1440', ''); vd.addEventListener('loadedmetadata', () => { vd.currentTime = t; vd.play().catch(() => {}); }, { once: true }); vd.load(); }, 3500); });
+// у фильма два файла: -hd (2560×1440, HEVC) для компьютера и лёгкий для телефона и для браузеров без HEVC
+const chetko = () => !ph && !matchMedia('(pointer:coarse)').matches && !navigator.connection?.saveData && !!vd.canPlayType('video/mp4; codecs="hvc1.1.6.L150.B0"'); let zhdem = 0;
+// сеть не тянет чёткий или он не открылся: продолжаем лёгким с того же места
+const legkij = () => { if (!dl.open || !vd.src.includes('-hd')) return; const t = vd.currentTime; vd.src = vd.src.replace('-hd', ''); vd.addEventListener('loadedmetadata', () => { vd.currentTime = t; vd.play().catch(() => {}); }, { once: true }); vd.load(); };
+vd.addEventListener('waiting', () => { clearTimeout(zhdem); zhdem = setTimeout(legkij, 2500); }); vd.addEventListener('error', legkij);
 vd.addEventListener('playing', () => clearTimeout(zhdem));
 document.addEventListener('click', e => {
-  const b = e.target.closest('[data-film]'); if (b) { const f = b.dataset.film; vd.poster = `${A}video/${f}.webp`; vd.src = `${A}video/${f}${f == 'vspyshki-film' && chetko() ? '-1440' : ''}.mp4`; $('p', dl).textContent = f == 'vspyshki-film' ? TEXT.musFilm : TEXT.musW; dl.showModal(); vd.play().catch(() => {}); }
+  const b = e.target.closest('[data-film]'); if (b) { const f = b.dataset.film; vd.poster = `${A}video/${f}.webp`; vd.src = `${A}video/${f}${f == 'vspyshki-film' && chetko() ? '-hd' : ''}.mp4`; $('p', dl).textContent = f == 'vspyshki-film' ? TEXT.musFilm : TEXT.musW; dl.showModal(); vd.play().catch(() => {}); }
   if (e.target == dl || e.target.closest('#film button')) dl.close();
   if (e.target.closest('#prim')) primer();
 });

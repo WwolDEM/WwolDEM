@@ -15,10 +15,18 @@
 
   if (!P.calm) (window.requestIdleCallback || setTimeout)(() => { P.prime(['svecha']); new Image().src = big(); P.zaranee('vspyshki.html'); }, { timeout: 3000 });
 
+  // навели, коснулись или нажали: первый экран раздела начинает грузиться, не дожидаясь перехода.
+  // Имена из мира mix в vspyshki.html; если список устареет, ничего не сломается, просто не поможет
+  let gruzim = 0; const zapas = [];
+  const zaran = () => { if (gruzim || navigator.connection?.saveData) return; gruzim = 1; const ph = matchMedia('(max-width:760px),(max-aspect-ratio:4/5)').matches, x2 = !ph && devicePixelRatio > 1.3, v = n => 'veshchi/s/' + n, f = n => 'fony/s/' + n;
+    [x2 ? 'w/vse-vmeste' : 'w/s/vse-vmeste', 'w/s/ten', ...['piranezi', 'vitrazh-2', 'van-gog-pole', ...(ph ? [] : ['vyshivka', 'izrazcy', 'vitrazh-1'])].map(f), x2 ? 'veshchi/volna-bolshaya' : v('volna-bolshaya'),
+      ...['bust', 'ugolino', 'bumaga-myatnaya', 'bumaga-krasnaya', 'lodka-delakrua', 'ruka-mramor', 'venok', 'lastochka', 'grusha', ...(ph ? [] : ['ruka-mashina', 'bumaga-relief', 'mak'])].map(v)].forEach(n => { const i = new Image(); i.src = `assets/vspyshki/${n}.webp`; zapas.push(i); }); };
+  ['pointerenter', 'touchstart', 'focus', 'pointerdown'].forEach(t => link.addEventListener(t, zaran, { passive: true }));
+
   /* ---------- туда ---------- */
   document.addEventListener('click', e => {
     if (!e.target.closest || !e.target.closest('.vsp') || P.plain(e)) return;
-    e.preventDefault(); e.stopPropagation(); if (P.idu) return; P.idu = 1;
+    e.preventDefault(); e.stopPropagation(); if (P.idu) return; P.idu = 1; zaran();
     try {
       const z = P.layer('#000'), R = P.mestoS(), src = big(), im = new Image(); im.src = src;
       const poshli = () => {
