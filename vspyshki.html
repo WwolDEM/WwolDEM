@@ -419,7 +419,7 @@ if (I) {
   $('.dark')?.remove(); const M = lico(), c = [M.x + M.w / 2, M.y + M.h / 2], el = I.el[0], it = I.d.items[0];
   if (I.d.from == 'slovo') {   // пришли с главной: слово опускается на своё место, свет разгорается от W
     const h = $('#mix h1 img'), t = P.box(h); P.hide(h);
-    pic('#mix .room [src]', 2200).then(() => { P.front(I.z, 'svecha', { open: 1, c, ms: 1450, delay: 120, col: [0, 0, 0] }).then(I.end);
+    pic('#mix .room [src]', 1300).then(() => { P.front(I.z, 'svecha', { open: 1, c, ms: 1450, delay: 120, col: [0, 0, 0] }).then(I.end);
       P.flyTo(el, P.mid(t), 1150, { ex: P.io, ey: P.io }).then(() => { P.show(h); P.fade(el, 1, 0, 260); }); });
   } else {   // вернулись изнутри: край раскрывается вокруг W, она уже на месте
     const x = L.find(q => '#' + q.id == location.hash) || L[1];
